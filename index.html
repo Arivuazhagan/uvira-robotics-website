@@ -94,6 +94,7 @@ section{padding-block:72px}
 .card .pic svg{width:62%;height:auto;color:var(--accent)}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .card .pic .badge{z-index:1}
+.card .pic img.render{object-fit:contain;background:#ffffff;padding:8px}
 .builds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
 .build{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .build img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
@@ -396,7 +397,7 @@ const WHATSAPP = "919629396144";
 const CATS = [["all","All"],["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"],["race","Robo race"]];
 const PRODUCTS = [
   {id:"uv5",  cat:"frame", name:"UV-5 Freestyle frame", badge:"Best seller", price:2499, specs:["5\" props · 225 mm diagonal","3K carbon, 5 mm arms","Fits 20×20 and 30×30 stacks"]},
-  {id:"uv3",  cat:"frame", name:"UV-3 Cinewhoop frame", price:1899, specs:["3\" ducted props","Carbon + TPU guards","For indoor and cinematic flying"]},
+  {id:"uv3",  cat:"frame", name:"UVIRA Whoop frame", badge:"New", img:"img/whoop-frame.jpg", render:true, price:1899, specs:["3\" props, full ring guards","Carbon fibre plates and guards","For indoor and cinematic flying"]},
   {id:"uv7",  cat:"frame", name:"UV-7 Long range frame", price:3999, specs:["7\" props · 315 mm diagonal","6 mm arms, GPS mount","For 6S long range builds"]},
   {id:"uv10", cat:"frame", name:"UV-10 Heavy lift frame", badge:"Custom sizes", price:6499, specs:["10\" props · X layout","Payload rails","For spraying and survey drones"]},
   {id:"p5",   cat:"prop",  name:"5\" tri-blade props 5143", price:449, specs:["Set of 8 (4 CW + 4 CCW)","Polycarbonate","For UV-5 and other 5\" quads"]},
@@ -440,7 +441,7 @@ function renderGrid(){
   const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter);
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
-      <div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:ICONS[p.cat]}</div>
+      <div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy"${p.render?' class="render"':''}>`:ICONS[p.cat]}</div>
       <div class="body">
         <h3>${p.name}</h3>
         <ul class="specs">${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
