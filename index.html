@@ -117,6 +117,9 @@ section{padding-block:72px}
 .pv-img{background:#ffffff;border:1px solid var(--line);border-radius:12px;aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;overflow:hidden}
 .pv-img img{width:100%;height:100%;object-fit:contain;padding:12px}
 .pv-media{display:grid;gap:10px;min-width:0}
+.pv-img{cursor:zoom-in;position:relative}
+.pv-img img{transition:transform .12s ease-out}
+.pv-img.zoom img{transform:scale(2.2)}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .thumb{flex:none;width:72px;height:72px;border:2px solid var(--line);border-radius:8px;background:#ffffff;padding:2px;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:contain;display:block}
@@ -616,7 +619,20 @@ function renderProduct(p){
   $("#pvInc").onclick = () => { pvQty++; renderProduct(p); };
   $("#pvAdd").onclick = () => { cart[p.id]=(cart[p.id]||0)+pvQty; save(); renderCart(); toast(`Added: ${p.name} × ${pvQty}`); };
   $("#productView").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { pvTab=b.dataset.tab; renderProduct(p); });
-  $("#productView").querySelectorAll("[data-pic]").forEach(b => b.onclick = () => { pvPic=+b.dataset.pic; renderProduct(p); });
+  /* gallery: hover or click a thumbnail to switch; hover the big photo to zoom */
+  const box = $("#productView .pv-img"), big = box.querySelector("img");
+  const show = i => {
+    pvPic = i; if(!big) return;
+    big.src = pics[i]; big.alt = `${p.name}, photo ${i+1} of ${pics.length}`;
+    $("#productView").querySelectorAll("[data-pic]").forEach(t => t.setAttribute("aria-pressed", String(+t.dataset.pic===i)));
+  };
+  $("#productView").querySelectorAll("[data-pic]").forEach(b => { b.onclick = () => show(+b.dataset.pic); b.onmouseenter = () => show(+b.dataset.pic); });
+  if(big){
+    const at = e => { const r = box.getBoundingClientRect(); big.style.transformOrigin = `${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`; };
+    box.onmousemove = e => { at(e); box.classList.add("zoom"); };
+    box.onmouseleave = () => box.classList.remove("zoom");
+    box.onclick = e => { if(e.pointerType==="mouse") return; at(e); box.classList.toggle("zoom"); };
+  }
 }
 function route(){
   const h = location.hash.slice(1);
