@@ -68,7 +68,13 @@ nav a:hover{color:var(--ink);background:var(--accent-soft)}
 /* the three slideshow cards: same height, arrows on the drawing */
 .hero-grid{align-items:stretch}
 .hero-grid > figure{min-width:0;display:flex;flex-direction:column}
-.no-dots .dots{display:none}
+/* Robotics: names in one scrollable row with arrow buttons either side */
+.dots-row{display:flex;align-items:center;gap:6px;margin-top:12px}
+.dots-strip .dots-row .dots{flex:1;min-width:0;margin:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;position:relative;padding:2px}
+.dots-strip .dots-row .dots::-webkit-scrollbar{display:none}
+.dots-strip .dot{flex:none}
+.strip-arrow{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.strip-arrow:hover{border-color:var(--accent);color:var(--accent)}
 .nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(15,26,43,.12)}
 .nav-arrow:hover{border-color:var(--accent);color:var(--accent)}
 .nav-arrow.prev{left:-16px}
@@ -305,7 +311,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <a class="btn ghost" href="#quote">Get a quote</a>
         </div>
       </div>
-      <figure class="blueprint carousel no-dots" style="margin:0" aria-roledescription="carousel" aria-label="What we build">
+      <figure class="blueprint carousel dots-strip" style="margin:0" aria-roledescription="carousel" aria-label="What we build">
        <h2 class="show-title">Robotics</h2>
        <div class="stage">
         <!-- 1. DRONE -->
@@ -1048,12 +1054,21 @@ window.addEventListener("hashchange", route);
 document.querySelectorAll(".carousel").forEach((fig, n) => {
   const slides = [...fig.querySelectorAll(".slide")], dots = [...fig.querySelectorAll(".dot")], cap = fig.querySelector(".slide-cap");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, timer = null;
+  let cur = 0, timer = null, strip = null;
+  /* Robotics: put the names in one scrollable row with ‹ › buttons either side */
+  if(fig.classList.contains("dots-strip")){
+    strip = fig.querySelector(".dots");
+    const row = document.createElement("div"); row.className = "dots-row";
+    strip.before(row);
+    const mk = (sym, label, dir) => { const b = document.createElement("button"); b.type = "button"; b.className = "strip-arrow"; b.textContent = sym; b.setAttribute("aria-label", label); b.onclick = () => strip.scrollBy({left: dir * 140}); return b; };
+    row.append(mk("‹", "Scroll names left", -1), strip, mk("›", "Scroll names right", 1));
+  }
   const go = i => {
     cur = (i + slides.length) % slides.length;
     slides.forEach((s,k) => { const on = k===cur; s.classList.toggle("on", on); s.setAttribute("aria-hidden", String(!on)); s.tabIndex = on ? 0 : -1; });
     dots.forEach((d,k) => d.setAttribute("aria-selected", String(k===cur)));
     cap.textContent = slides[cur].dataset.cap;
+    if(strip){ const d = dots[cur]; strip.scrollLeft = d.offsetLeft - strip.clientWidth/2 + d.offsetWidth/2; }   /* keep the current name in view */
   };
   const stop = () => { clearInterval(timer); timer = null; };
   const start = () => { stop(); if(!still) timer = setInterval(() => go(cur+1), 3500); };
