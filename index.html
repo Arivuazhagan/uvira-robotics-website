@@ -383,6 +383,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <text x="30" y="118" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">flap</text>
           <text x="338" y="182" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">tail</text>
         </svg></a>
+
+        <!-- 7. FISH ROBOT (side view) -->
+        <a class="slide" href="#shop" data-jump="fish" data-cap="FISH ROBOT · SIDE VIEW" aria-label="Fish robots: see fish robot products in the shop">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Side view drawing of a robotic fish with a jointed tail">
+          <path d="M20 52 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M388 112 Q406 160 388 208" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+            <path d="M150 114 L188 82 L210 118 Z"/>
+            <path d="M140 196 L166 226 L180 200 Z"/>
+            <path d="M330 160 L380 118 L370 160 L380 202 Z"/>
+            <path d="M270 138 L304 146 L304 174 L270 182 Z"/>
+            <path d="M304 148 L330 154 L330 166 L304 172 Z"/>
+            <path d="M52 160 Q110 96 230 118 L270 136 L270 184 L230 202 Q110 224 52 160 Z"/>
+          </g>
+          <line x1="230" y1="120" x2="230" y2="200" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="88" cy="152" r="5" fill="var(--ink)"/>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="52" y1="290" x2="380" y2="290"/><line x1="52" y1="282" x2="52" y2="298"/><line x1="380" y1="282" x2="380" y2="298"/></g>
+          <text x="216" y="285" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">length</text>
+          <text x="300" y="104" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">tail beat</text>
+          <text x="262" y="226" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">joints</text>
+        </svg></a>
+
+        <!-- 8. BALANCING ROBOT (side view) -->
+        <a class="slide" href="#shop" data-jump="balance" data-cap="BALANCING ROBOT · SIDE VIEW" aria-label="Balancing robots: see balancing robot products in the shop">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Side view drawing of a two wheel self-balancing robot leaning slightly">
+          <line x1="200" y1="44" x2="200" y2="240" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <g transform="rotate(9 200 240)">
+            <rect x="168" y="62" width="64" height="160" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+            <rect x="180" y="80" width="40" height="44" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <rect x="192" y="94" width="16" height="16" rx="2" fill="var(--accent)"/>
+            <rect x="180" y="140" width="40" height="56" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <line x1="180" y1="158" x2="220" y2="158" stroke="var(--ink)" stroke-width="2"/>
+          </g>
+          <path d="M200 70 A170 170 0 0 1 226 72" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+          <circle cx="200" cy="240" r="34" fill="var(--surface)" stroke="var(--ink)" stroke-width="5"/>
+          <circle cx="200" cy="240" r="8" fill="var(--ink)"/>
+          <line x1="100" y1="276" x2="300" y2="276" stroke="var(--ink)" stroke-width="3"/>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="330" y1="62" x2="330" y2="276"/><line x1="322" y1="62" x2="338" y2="62"/><line x1="322" y1="276" x2="338" y2="276"/></g>
+          <text x="352" y="170" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)" transform="rotate(-90 352 170)">height</text>
+          <text x="232" y="58" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">tilt θ</text>
+          <text x="96" y="104" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">IMU</text>
+          <line x1="122" y1="100" x2="186" y2="104" stroke="var(--accent)" stroke-width="1.5"/>
+        </svg></a>
        </div>
         <figcaption class="cap"><span id="slideCap">UVIRA 5" FPV FRAME · TOP VIEW</span><span>TAP TO SHOP →</span></figcaption>
         <div class="dots" role="tablist" aria-label="Choose a drawing">
@@ -392,6 +435,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <button type="button" class="dot" role="tab" aria-selected="false">Boat</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Underwater</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Ornithopter</button>
+          <button type="button" class="dot" role="tab" aria-selected="false">Fish robot</button>
+          <button type="button" class="dot" role="tab" aria-selected="false">Balancing</button>
         </div>
       </figure>
     </div>
@@ -544,7 +589,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ===== EDIT HERE: phone number, products and prices ===== */
 const WHATSAPP = "919629396144";
 /* Main categories (top row). A category listed in SUBS gets a second row of sub-categories. */
-const GROUPS = [["all","All"],["drone","Drone / Multirotor"],["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"]];
+const GROUPS = [["all","All"],["drone","Drone / Multirotor"],["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"],["fish","Fish robot"],["balance","Balancing robot"]];
 const SUBS = { drone: [["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"]] };
 const PRODUCTS = [
   /* NOTE: desc and spec below are DUMMY sample content. Replace with real details. */
