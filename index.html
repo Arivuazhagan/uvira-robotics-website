@@ -59,7 +59,11 @@ nav a:hover{color:var(--ink);background:var(--accent-soft)}
 
 /* hero */
 .hero{padding-block:56px 40px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+/* hero: text + two slideshows (robots, machining). 3 columns on wide screens, text on top + 2 shows below on medium, stacked on phones */
+.hero .wrap{max-width:1480px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .95fr .95fr;gap:32px;align-items:center}
+.hero-grid .hero-text{min-width:0}
+@media (max-width:1279px){.hero-grid{grid-template-columns:1fr 1fr}.hero-grid .hero-text{grid-column:1/-1}}
 .hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.01em;margin-top:14px}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p.lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:56ch}
@@ -268,7 +272,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <main id="top">
   <div class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="hero-text">
         <div class="eyebrow">Coimbatore · Drones · Robots · Fabrication</div>
         <h1>Parts that fly and race. <em>Made in our own workshop.</em></h1>
         <p class="lead">Buy drone frames, propellers, launch pads and robo race kits. Or send us your drawing and we will machine, laser cut or 3D print it for you.</p>
@@ -427,7 +431,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <line x1="122" y1="100" x2="186" y2="104" stroke="var(--accent)" stroke-width="1.5"/>
         </svg></a>
        </div>
-        <figcaption class="cap"><span id="slideCap">UVIRA 5" FPV FRAME · TOP VIEW</span><span>TAP TO SHOP →</span></figcaption>
+        <figcaption class="cap"><span class="slide-cap">UVIRA 5" FPV FRAME · TOP VIEW</span><span>TAP TO SHOP →</span></figcaption>
         <div class="dots" role="tablist" aria-label="Choose a drawing">
           <button type="button" class="dot" role="tab" aria-selected="true">Drone</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Fixed wing</button>
@@ -437,6 +441,77 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <button type="button" class="dot" role="tab" aria-selected="false">Ornithopter</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Fish robot</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Balancing</button>
+        </div>
+      </figure>
+
+      <figure class="blueprint carousel" style="margin:0" aria-roledescription="carousel" aria-label="Machining services">
+       <div class="stage">
+        <!-- 1. 3D PRINTING (front view) -->
+        <a class="slide on" href="#quote" data-service="3D printing" data-cap="3D PRINTING · FRONT VIEW" aria-label="3D printing: get a quote">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Front view drawing of a 3D printer printing a part">
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+            <rect x="80" y="40" width="200" height="220" rx="6" fill="none"/>
+            <rect x="92" y="92" width="176" height="12" rx="3"/>
+            <path d="M166 104 L194 104 L188 126 L172 126 Z"/>
+            <rect x="110" y="214" width="140" height="10" rx="2"/>
+            <circle cx="330" cy="80" r="30"/>
+          </g>
+          <path d="M180 126 L180 138" stroke="var(--ink)" stroke-width="3"/>
+          <g fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"><rect x="146" y="198" width="68" height="16"/><rect x="152" y="182" width="56" height="16"/><rect x="158" y="166" width="44" height="16"/><rect x="164" y="150" width="32" height="16"/></g>
+          <circle cx="330" cy="80" r="8" fill="var(--ink)"/>
+          <path d="M310 102 Q260 70 194 98" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"/>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="80" y1="290" x2="280" y2="290"/><line x1="80" y1="282" x2="80" y2="298"/><line x1="280" y1="282" x2="280" y2="298"/></g>
+          <text x="180" y="285" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">build volume</text>
+          <text x="222" y="160" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">layers</text>
+          <text x="300" y="132" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">filament</text>
+        </svg></a>
+
+        <!-- 2. LASER CUTTING (front view) -->
+        <a class="slide" href="#quote" data-service="Laser cutting" data-cap="LASER CUTTING · FRONT VIEW" aria-label="Laser cutting: get a quote">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Front view drawing of a laser cutter cutting a shape from a sheet">
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+            <rect x="50" y="50" width="300" height="200" rx="8" fill="none"/>
+            <rect x="62" y="84" width="276" height="12" rx="3"/>
+            <rect x="188" y="78" width="28" height="36" rx="4"/>
+            <path d="M194 114 L210 114 L202 126 Z"/>
+            <rect x="80" y="200" width="240" height="10" rx="2"/>
+          </g>
+          <line x1="202" y1="126" x2="202" y2="198" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4"/>
+          <path d="M130 200 L130 170 Q130 160 140 160 L202 160" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 4"/>
+          <circle cx="202" cy="200" r="5" fill="var(--accent)"/>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="80" y1="290" x2="320" y2="290"/><line x1="80" y1="282" x2="80" y2="298"/><line x1="320" y1="282" x2="320" y2="298"/></g>
+          <text x="200" y="285" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">bed size</text>
+          <text x="214" y="150" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">beam</text>
+          <text x="236" y="230" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">sheet · DXF</text>
+        </svg></a>
+
+        <!-- 3. CNC MACHINING (side view) -->
+        <a class="slide" href="#quote" data-service="CNC machining" data-cap="CNC MACHINING · SIDE VIEW" aria-label="CNC machining: get a quote">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Side view drawing of a CNC spindle milling a pocket in a block held in a vise">
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+            <rect x="168" y="30" width="64" height="70" rx="6"/>
+            <path d="M180 100 L220 100 L212 118 L188 118 Z"/>
+            <rect x="100" y="176" width="200" height="56" rx="3"/>
+            <rect x="80" y="160" width="20" height="80" rx="2"/>
+            <rect x="300" y="160" width="20" height="80" rx="2"/>
+            <rect x="70" y="240" width="260" height="12" rx="2"/>
+          </g>
+          <rect x="194" y="118" width="12" height="58" fill="var(--ink)"/>
+          <path d="M160 176 L160 194 L240 194 L240 176" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <g fill="var(--accent)"><circle cx="228" cy="168" r="2.5"/><circle cx="240" cy="160" r="2"/><circle cx="170" cy="164" r="2.5"/><circle cx="158" cy="156" r="2"/></g>
+          <g stroke="var(--accent)" stroke-width="2" fill="none"><path d="M330 60 L330 30 M324 38 L330 30 L336 38"/><path d="M330 60 L360 60 M352 54 L360 60 L352 66"/></g>
+          <text x="338" y="32" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">Z</text>
+          <text x="362" y="78" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">X</text>
+          <text x="248" y="150" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">end mill</text>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="100" y1="290" x2="300" y2="290"/><line x1="100" y1="282" x2="100" y2="298"/><line x1="300" y1="282" x2="300" y2="298"/></g>
+          <text x="200" y="285" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">stock size</text>
+        </svg></a>
+       </div>
+        <figcaption class="cap"><span class="slide-cap">3D PRINTING · FRONT VIEW</span><span>TAP FOR A QUOTE →</span></figcaption>
+        <div class="dots" role="tablist" aria-label="Choose a service">
+          <button type="button" class="dot" role="tab" aria-selected="true">3D printing</button>
+          <button type="button" class="dot" role="tab" aria-selected="false">Laser cutting</button>
+          <button type="button" class="dot" role="tab" aria-selected="false">CNC machining</button>
         </div>
       </figure>
     </div>
@@ -809,9 +884,8 @@ function route(){
 window.addEventListener("hashchange", route);
 
 /* ---- hero slideshow: auto-advances, pauses on hover/focus, dots pick a slide, click a drawing to open that shop category ---- */
-(function(){
-  const fig = document.querySelector(".carousel"); if(!fig) return;
-  const slides = [...fig.querySelectorAll(".slide")], dots = [...fig.querySelectorAll(".dot")], cap = $("#slideCap");
+document.querySelectorAll(".carousel").forEach((fig, n) => {
+  const slides = [...fig.querySelectorAll(".slide")], dots = [...fig.querySelectorAll(".dot")], cap = fig.querySelector(".slide-cap");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur = 0, timer = null;
   const go = i => {
@@ -825,8 +899,8 @@ window.addEventListener("hashchange", route);
   dots.forEach((d,k) => d.onclick = () => { go(k); start(); });
   fig.addEventListener("mouseenter", stop); fig.addEventListener("mouseleave", start);
   fig.addEventListener("focusin", stop); fig.addEventListener("focusout", start);
-  go(0); start();
-})();
+  go(0); setTimeout(start, n * 1750);   /* stagger the shows so they don't change together */
+});
 
 renderChips(); renderGrid(); renderServices(); renderCart(); route();
 </script>
