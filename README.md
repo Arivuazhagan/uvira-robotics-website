@@ -4,20 +4,22 @@ A one-page shop and services site for UVIRA Robotics, Coimbatore. It sells drone
 
 ## Files
 
-- `index.html`: the website. Upload it together with the `img/` folder.
-- `img/`: product and build photos.
-- `uvira-robotics.html`: the same page without the `<html>/<head>/<body>` wrapper, used for the Claude preview. Edit this one, then rebuild `index.html`, or edit `index.html` directly and keep the two in step.
+- `uvira-robotics.html`: **the file you edit.**
+- `index.html`: the built website. Don't edit it; run `tools/build.ps1`.
+- `img/`: product and build photos, all 1200 × 900 on white.
+- `tools/build.ps1`: builds `index.html` from `uvira-robotics.html`.
+- `tools/fit-photo.ps1`: makes any photo fit the site.
 
-## Change prices or products
+## Add or change a product
 
-Open `index.html` and find the `EDIT HERE` block near the bottom:
+1. Photo: `powershell -File tools\fit-photo.ps1 -Source "D:\path\render.png" -Name my-product`
+   (add `-NoTrim` for real photos with a table or wall behind).
+2. In `uvira-robotics.html`, find the `EDIT HERE` block and edit `PRODUCTS`
+   (name, category, price, card points, `desc`, `spec` table, `img` / `gallery`).
+   Categories are in `GROUPS` (main row) and `SUBS` (second row under Drone / Multirotor).
+3. `powershell -File tools\build.ps1`
+4. Commit and push.
 
-- `WHATSAPP`: the number orders go to.
-- `PRODUCTS`: name, category, specs and `price` in rupees. Set `price: null` to show "price on request".
-- `SERVICES`: the service cards.
+## Going live
 
-Add a photo to a product with `img:"img/your-photo.jpg"`.
-
-## Put it online
-
-Any static host works, for example GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`). Then point uvirarobotics.com at it.
+uvirarobotics.com is served by Vercel. Pushing here does not change the live site until this repo is imported into Vercel and the domain is moved to that project (Vercel → Add New → Project → import this repo → Deploy → Settings → Domains).
