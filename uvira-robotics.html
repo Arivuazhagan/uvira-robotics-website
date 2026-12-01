@@ -80,7 +80,12 @@ section{padding-block:72px}
 .sec-head p{color:var(--muted);max-width:52ch}
 
 /* shop */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips{display:grid;gap:10px;margin-bottom:24px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip-row.sub{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--accent-soft)}
+.chip-row.sub .chip{padding:6px 12px;font-size:14px}
+.empty-cat{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:32px;display:grid;gap:10px;justify-items:start;background:var(--surface)}
+.empty-cat p{color:var(--muted)}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
@@ -418,7 +423,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 /* ===== EDIT HERE: phone number, products and prices ===== */
 const WHATSAPP = "919629396144";
-const CATS = [["all","All"],["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"],["race","Robo race"]];
+/* Main categories (top row). A category listed in SUBS gets a second row of sub-categories. */
+const GROUPS = [["all","All"],["drone","Drone / Multirotor"],["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"]];
+const SUBS = { drone: [["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"]] };
 const PRODUCTS = [
   /* NOTE: desc and spec below are DUMMY sample content. Replace with real details. */
   {id:"uv5",  cat:"frame", name:"UVIRA 5\" FPV frame", badge:"Best seller", img:"img/frame-5inch.jpg", render:true, price:2499, specs:["For 5\" props","X layout with raised top plate","Fits 20×20 and 30.5×30.5 stacks"],
@@ -471,11 +478,21 @@ try { cart = JSON.parse(localStorage.getItem("uvira-cart") || "{}") || {}; } cat
 const save = () => { try { localStorage.setItem("uvira-cart", JSON.stringify(cart)); } catch(e) {} };
 
 let filter = "all";
+const groupOf = k => { for(const g in SUBS){ if(SUBS[g].some(s=>s[0]===k)) return g; } return k; };
+const labelOf = k => { const all = GROUPS.concat(...Object.values(SUBS)); return (all.find(c=>c[0]===k)||[,""])[1]; };
 function renderChips(){
-  $("#chips").innerHTML = CATS.map(([k,l]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
+  const g = groupOf(filter);
+  const chip = (k,l,on) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${on}">${l}</button>`;
+  let html = `<div class="chip-row">${GROUPS.map(([k,l]) => chip(k,l,k===g)).join("")}</div>`;
+  if(SUBS[g]) html += `<div class="chip-row sub">${[[g,"All"]].concat(SUBS[g]).map(([k,l]) => chip(k,l,k===filter)).join("")}</div>`;
+  $("#chips").innerHTML = html;
 }
 function renderGrid(){
-  const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter);
+  const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter || groupOf(p.cat)===filter);
+  if(!list.length){
+    $("#grid").innerHTML = `<div class="empty-cat"><h3>${labelOf(filter)}: coming soon</h3><p>We are building these now. Message us to pre-order, or ask for a custom build.</p><a class="btn" target="_blank" rel="noopener" href="${wa("Hello UVIRA Robotics, I am interested in "+labelOf(filter)+" products.")}">Ask on WhatsApp</a></div>`;
+    return;
+  }
   $("#grid").innerHTML = list.map(p => `
     <article class="card">
       <a class="open" href="#p-${p.id}" aria-label="View ${p.name}"><div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy"${p.render?' class="render"':''}>`:ICONS[p.cat]}</div></a>
@@ -552,7 +569,7 @@ function selectPhone(){ const r=document.createRange(); r.selectNodeContents($("
 /* ---- product page (opens at #p-<id>) ---- */
 let pvQty = 1, pvTab = "desc";
 function renderProduct(p){
-  const catName = (CATS.find(c=>c[0]===p.cat)||[,""])[1];
+  const catName = labelOf(p.cat), grp = groupOf(p.cat);
   const rows = (p.spec && p.spec.length) ? p.spec : [["Item type", catName]];
   const panels = {
     desc: p.desc ? `<p>${p.desc}</p>` : `<ul class="specs" style="font-size:15px;gap:6px">${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul><p class="soon">Full description coming soon.</p>`,
@@ -561,7 +578,7 @@ function renderProduct(p){
   };
   const msg = `Hello UVIRA Robotics, I want to order:\n• ${p.name} × ${pvQty}${p.price?" = "+rupee(p.price*pvQty):""}`;
   $("#productView").innerHTML = `
-    <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="#shop">Shop</a><span>/</span><a href="#shop" data-jump="${p.cat}">${catName}</a><span>/</span><span>${p.name}</span></div>
+    <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="#shop">Shop</a><span>/</span>${grp!==p.cat?`<a href="#shop" data-jump="${grp}">${labelOf(grp)}</a><span>/</span>`:""}<a href="#shop" data-jump="${p.cat}">${catName}</a><span>/</span><span>${p.name}</span></div>
     <div class="pv-top">
       <div class="pv-img">${p.img?`<img src="${p.img}" alt="${p.name}">`:ICONS[p.cat]}</div>
       <div class="pv-info">
