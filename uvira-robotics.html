@@ -55,12 +55,11 @@ nav a:hover{color:var(--ink);background:var(--accent-soft)}
 /* hero */
 .hero{padding-block:56px 40px}
 /* hero: text + two slideshows (robots, machining). 3 columns on wide screens, text on top + 2 shows below on medium, stacked on phones */
-.hero .wrap{max-width:1840px}
-.hero-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;gap:28px;align-items:start}
-.hero-grid .hero-text{min-width:0;align-self:center}
+.hero .wrap{max-width:1480px}
+.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.hero-grid .hero-text{min-width:0;grid-column:1/-1}
 .hero-grid > figure{min-width:0}
 .blueprint .cap span:last-child{white-space:nowrap}
-@media (max-width:1599px){.hero .wrap{max-width:1480px}.hero-grid{grid-template-columns:repeat(3,1fr)}.hero-grid .hero-text{grid-column:1/-1}}
 @media (max-width:1099px){.hero-grid{grid-template-columns:repeat(2,1fr)}}
 .hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.01em;margin-top:14px}
 .hero h1 em{font-style:normal;color:var(--accent)}
