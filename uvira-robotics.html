@@ -1072,7 +1072,8 @@ document.querySelectorAll(".carousel").forEach((fig, n) => {
   };
   const stop = () => { clearInterval(timer); timer = null; };
   const start = () => { stop(); if(!still) timer = setInterval(() => go(cur+1), 3500); };
-  dots.forEach((d,k) => d.onclick = () => { go(k); start(); });
+  /* a name button does the same as clicking its drawing: shows it and opens that page (shop category / quote / booking) */
+  dots.forEach((d,k) => d.onclick = () => { go(k); slides[k].click(); });
   /* ‹ › arrows on the sides of the drawing */
   const stage = fig.querySelector(".stage");
   [["prev","‹","Previous",-1],["next","›","Next",1]].forEach(([cls,sym,label,step]) => {
