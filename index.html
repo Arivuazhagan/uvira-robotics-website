@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UVIRA Robotics</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Drone frames, propellers, launch pads and robo race kits from Coimbatore. CNC machining, laser cutting, 3D printing and combat robot builds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: workshop catalogue — sticky bar, product grid like a parts bin, services as job cards, one WhatsApp order drawer */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#0f1a2b; --muted:#56637a; --line:#dde3ee;
+  --accent:#1f4fd8; --accent-ink:#ffffff; --accent-soft:#e6ecfd; --amber:#b86e00; --ok:#1b7f4b;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --gut-l:max(16px,env(safe-area-inset-left,0px)); --gut-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c121d; --surface:#141c2a; --ink:#e8edf6; --muted:#9aa7bd; --line:#26324a;
+  --accent:#6f94ff; --accent-ink:#0b1220; --accent-soft:#1a2645; --amber:#f0b04a; --ok:#4cc38a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c121d; --surface:#141c2a; --ink:#e8edf6; --muted:#9aa7bd; --line:#26324a;
+  --accent:#6f94ff; --accent-ink:#0b1220; --accent-soft:#1a2645; --amber:#f0b04a; --ok:#4cc38a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:8px;padding:12px 18px;font-weight:600;text-decoration:none;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.sm{padding:8px 12px;font-size:14px}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;letter-spacing:.04em}
+.logo svg{flex:none}
+.logo small{display:block;font-family:var(--mono);font-weight:400;font-size:10px;letter-spacing:.2em;color:var(--muted)}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.cart-btn{position:relative}
+.cart-count{min-width:22px;height:22px;border-radius:11px;background:var(--accent-ink);color:var(--accent);font-size:12px;display:inline-grid;place-items:center;padding:0 6px;font-family:var(--mono)}
+@media (max-width:820px){nav{display:none}.cart-btn{margin-left:auto}}
+
+/* hero */
+.hero{padding-block:56px 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;letter-spacing:-.01em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:56ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.quick a{font-family:var(--mono);font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+.quick a:hover{border-color:var(--accent);color:var(--accent)}
+.blueprint{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:100%}
+.blueprint svg{display:block;width:100%;height:auto}
+.blueprint .cap{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:8px}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.hero{padding-block:32px 24px}}
+
+/* stats strip */
+.strip{border-block:1px solid var(--line);background:var(--surface)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:20px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:640px){.strip .wrap{grid-template-columns:repeat(2,1fr)}}
+
+section{padding-block:72px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(28px,3.6vw,40px);margin-top:8px}
+.sec-head p{color:var(--muted);max-width:52ch}
+
+/* shop */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card .pic{aspect-ratio:4/3;max-width:100%;background:var(--accent-soft);display:grid;place-items:center;position:relative}
+.card .pic svg{width:62%;height:auto;color:var(--accent)}
+.card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .pic .badge{z-index:1}
+.builds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.build{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.build img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.build figcaption{padding:16px;display:grid;gap:4px}
+.build figcaption b{font-family:var(--display);font-size:18px}
+.build figcaption span{color:var(--muted);font-size:14px}
+@media (max-width:700px){.builds{grid-template-columns:1fr}}
+.badge{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:18px}
+.specs{list-style:none;margin:0;padding:0;font-family:var(--mono);font-size:12.5px;color:var(--muted);display:grid;gap:2px}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-family:var(--display);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.price small{display:block;font-family:var(--body);font-weight:400;font-size:12px;color:var(--muted)}
+
+/* services */
+#services{background:var(--surface);border-block:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.svc .ico{width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.svc h3{font-size:20px}
+.svc p{color:var(--muted);font-size:15px}
+.svc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.svc .tags span{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--muted)}
+.svc button{align-self:flex-start}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+
+.quote{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px;margin-top:48px;align-items:start}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px}
+.steps li b{width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--mono)}
+.steps li span{color:var(--muted);font-size:15px}
+.steps li strong{display:block;color:var(--ink)}
+form.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:13px;color:var(--muted)}
+@media (max-width:820px){.quote{grid-template-columns:1fr}form.panel{grid-template-columns:1fr}}
+
+/* configurator */
+.cfg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cfg ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.cfg li{display:flex;gap:12px;align-items:flex-start}
+.cfg li svg{flex:none;color:var(--ok);margin-top:3px}
+.screen{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13px}
+.screen .top{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted)}
+.screen .top i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.screen .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.screen .tabs span{padding:4px 10px;border-radius:5px;color:var(--muted)}
+.screen .tabs span.on{background:var(--accent);color:var(--accent-ink)}
+.screen .rows{padding:14px;display:grid;gap:10px}
+.meter{display:grid;grid-template-columns:70px 1fr 54px;gap:10px;align-items:center}
+.meter .track{height:8px;border-radius:4px;background:var(--accent-soft);overflow:hidden}
+.meter .track div{height:100%;background:var(--accent)}
+.meter em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.cfg{grid-template-columns:1fr}}
+
+/* about */
+#about{background:var(--surface);border-block:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+.about p{color:var(--muted);margin-top:14px;max-width:62ch}
+.wins{display:grid;gap:14px}
+.win{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+.win b{font-family:var(--display);font-size:40px;display:block;font-variant-numeric:tabular-nums}
+.win span{color:var(--muted);font-size:14px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cbox{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.cbox .big{font-family:var(--display);font-size:22px;font-weight:700;user-select:all;overflow-wrap:anywhere}
+.cbox .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(5,10,20,.45);z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;display:flex;flex-direction:column;border-left:1px solid var(--line);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer header{position:static;display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.drawer h2{font-size:22px}
+.x{background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:18px}
+.items{flex:1;overflow:auto;padding:8px 20px;display:grid;gap:12px;align-content:start}
+.line{display:grid;grid-template-columns:1fr auto;gap:6px 12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.line .n{font-weight:600}
+.line .p{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-family:var(--mono)}
+.empty{color:var(--muted);padding:24px 0}
+.checkout{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.total{display:flex;justify-content:space-between;font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.checkout .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:60;font-size:14px}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="UVIRA Robotics home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="8" fill="var(--accent)"/><path d="M9 9l16 16M25 9L9 25" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="4" fill="var(--accent-ink)"/></svg>
+      <span>UVIRA<small>ROBOTICS</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#shop">Shop</a><a href="#services">Services</a><a href="#configurator">Configurator</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="btn sm cart-btn" id="openCart" aria-label="Open cart">Cart <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Coimbatore · Drones · Robots · Fabrication</div>
+        <h1>Parts that fly and race. <em>Made in our own workshop.</em></h1>
+        <p class="lead">Buy drone frames, propellers, launch pads and robo race kits. Or send us your drawing and we will machine, laser cut or 3D print it for you.</p>
+        <div class="ctas">
+          <a class="btn" href="#shop">Shop parts</a>
+          <a class="btn ghost" href="#quote">Get a quote</a>
+        </div>
+        <div class="quick" aria-label="Jump to a category">
+          <a href="#shop" data-jump="frame">Drone frames</a>
+          <a href="#shop" data-jump="prop">Propellers</a>
+          <a href="#shop" data-jump="pad">Launch pads</a>
+          <a href="#shop" data-jump="race">Robo race</a>
+          <a href="#services">Combat robots</a>
+        </div>
+      </div>
+      <figure class="blueprint" style="margin:0">
+        <svg viewBox="0 0 400 320" role="img" aria-label="Top view drawing of the UV-5 quad frame, 225 mm motor to motor">
+          <defs><pattern id="gridp" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--line)" stroke-width="1"/></pattern></defs>
+          <rect width="400" height="320" fill="url(#gridp)"/>
+          <g stroke="var(--ink)" stroke-width="14" stroke-linecap="round"><line x1="110" y1="70" x2="290" y2="250"/><line x1="290" y1="70" x2="110" y2="250"/></g>
+          <rect x="165" y="115" width="70" height="90" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="182" y="140" width="36" height="36" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5"><circle cx="110" cy="70" r="52"/><circle cx="290" cy="70" r="52"/><circle cx="110" cy="250" r="52"/><circle cx="290" cy="250" r="52"/></g>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="3"><circle cx="110" cy="70" r="13"/><circle cx="290" cy="70" r="13"/><circle cx="110" cy="250" r="13"/><circle cx="290" cy="250" r="13"/></g>
+          <g stroke="var(--muted)" stroke-width="1.5"><line x1="110" y1="300" x2="290" y2="300"/><line x1="110" y1="292" x2="110" y2="308"/><line x1="290" y1="292" x2="290" y2="308"/></g>
+          <text x="200" y="295" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">160 mm side · 225 mm diag</text>
+          <text x="345" y="165" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">5" prop</text>
+        </svg>
+        <figcaption class="cap"><span>UV-5 FREESTYLE · 3K CARBON</span><span>REV B</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="strip">
+    <div class="wrap">
+      <div class="stat"><b>266+</b><span>competition wins, 2024–25</span></div>
+      <div class="stat"><b>200+</b><span>competition wins, 2025–26</span></div>
+      <div class="stat"><b>IIT · NIT</b><span>events our team races at</span></div>
+      <div class="stat"><b>In-house</b><span>CNC, laser and 3D printing</span></div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Shop</div><h2>Parts we build and use ourselves</h2></div>
+        <p>Add items to your cart and send the order to us on WhatsApp. We confirm stock, shipping and payment (UPI or bank transfer) in the same chat.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter products" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="eyebrow">Services</div><h2>Send us your file. We make the part.</h2></div>
+        <p>One-off prototypes or small batches, for students, clubs, labs and companies.</p>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+
+      <div class="quote" id="quote">
+        <div>
+          <div class="eyebrow">Get a quote</div>
+          <h2 style="font-size:clamp(24px,3vw,32px);margin-top:8px">How a job works</h2>
+          <ol class="steps">
+            <li><b>1</b><span><strong>Tell us what you need</strong>Fill the form. It opens WhatsApp with your details ready to send.</span></li>
+            <li><b>2</b><span><strong>Send your drawing</strong>Attach your STEP, STL, DXF or a photo of a sketch in the same chat.</span></li>
+            <li><b>3</b><span><strong>Get price and date</strong>We reply with the cost and when it will be ready.</span></li>
+            <li><b>4</b><span><strong>Pay and collect</strong>Pick up in Coimbatore or we courier it to you.</span></li>
+          </ol>
+        </div>
+        <form class="panel" id="quoteForm" novalidate>
+          <div class="field"><label for="qService">Service</label>
+            <select id="qService"><option>CNC machining</option><option>Laser cutting</option><option>3D printing</option><option>Combat robot build</option><option>Custom drone build</option><option>Training / workshop</option></select></div>
+          <div class="field"><label for="qMaterial">Material</label>
+            <input id="qMaterial" placeholder="e.g. 6061 aluminium, 3 mm acrylic, PETG"></div>
+          <div class="field"><label for="qQty">Quantity</label><input id="qQty" type="number" min="1" value="1"></div>
+          <div class="field"><label for="qNeed">Needed by</label><input id="qNeed" placeholder="e.g. 15 Dec, or no rush"></div>
+          <div class="field"><label for="qName">Your name</label><input id="qName" autocomplete="name" placeholder="Name"></div>
+          <div class="field"><label for="qCity">City</label><input id="qCity" autocomplete="address-level2" placeholder="City"></div>
+          <div class="field full"><label for="qNotes">What is the part?</label><textarea id="qNotes" placeholder="Size, use, finish, anything we should know"></textarea></div>
+          <div class="field full"><button class="btn" type="submit">Send on WhatsApp</button><span class="hint">You attach your drawing in the chat that opens.</span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="configurator">
+    <div class="wrap cfg">
+      <div>
+        <div class="eyebrow">UVIRA Configurator</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:8px">Set up your robot from the browser</h2>
+        <p style="color:var(--muted);margin-top:14px;max-width:52ch">Every UVIRA race kit and controller works with our free configurator. Plug in the USB cable, open it in Chrome or Edge, and follow the tabs.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Calibrate the gyro</b> so the bot drives straight.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Map your radio</b>: FlySky PPM or iBUS, arm and invert switches.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Test motors</b>, reverse or swap them with one click.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Update firmware</b> without installing Arduino.</span></li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+          <a class="btn" href="#shop" data-jump="race">See race kits</a>
+          <a class="btn ghost" href="#contact">Ask for access</a>
+        </div>
+      </div>
+      <div class="screen" aria-hidden="true">
+        <div class="top"><i></i><i></i><i></i><span style="margin-left:8px">UVIRA Configurator · Race bot · COM7</span></div>
+        <div class="tabs"><span>Firmware</span><span>Setup</span><span class="on">Receiver</span><span>Modes</span><span>Motors</span><span>PID</span></div>
+        <div class="rows">
+          <div class="meter"><span>Steer</span><div class="track"><div style="width:62%"></div></div><em>1622</em></div>
+          <div class="meter"><span>Throttle</span><div class="track"><div style="width:78%"></div></div><em>1781</em></div>
+          <div class="meter"><span>Arm</span><div class="track"><div style="width:100%"></div></div><em>2000</em></div>
+          <div class="meter"><span>Invert</span><div class="track"><div style="width:0%"></div></div><em>1000</em></div>
+          <div class="meter"><span>Gyro Z</span><div class="track"><div style="width:51%"></div></div><em>+0.4°/s</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:8px">Team UVIRA builds, races and teaches</h2>
+        <p>UVIRA Robotics designs and makes drones, RC aircraft, race and combat robots, and custom flight controllers in Coimbatore, Tamil Nadu. We machine our own parts, so the frames and kits we sell are the same ones our team flies and races.</p>
+        <p>Team UVIRA competes in robotics, drone racing and engineering challenges at IIT, NIT and other leading institutions. We also run hands-on training for students, hobbyists and engineering colleges.</p>
+        <div style="margin-top:22px"><a class="btn ghost" href="#quote" data-service="Training / workshop">Book a workshop</a></div>
+      </div>
+      <div class="wins">
+        <div class="win"><b>266+</b><span>competition wins in 2024–25</span></div>
+        <div class="win"><b>200+</b><span>competition wins in 2025–26, and counting</span></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="builds">
+        <figure class="build"><img src="img/maxwell-built.jpg" alt="Maxwell, a 1.5 kg combat robot with blue guards and glass-fibre top plate" loading="lazy">
+          <figcaption><b>Maxwell · 1.5 kg combat robot</b><span>Designed in Fusion 360, machined and printed in-house. 1.498 kg and arena ready. Next: Techfest, IIT Bombay, 16–18 December 2026.</span></figcaption></figure>
+        <figure class="build"><img src="img/launch-stand-photo2.jpg" alt="Glass-fibre FPV launch stand holding a 5 inch quad next to a FlySky radio" loading="lazy">
+          <figcaption><b>FPV launch stand</b><span>Foam board, then acrylic, then glass fibre. Three laser-cut versions to get a stand that survives the field.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head"><div><div class="eyebrow">Contact</div><h2>Talk to us</h2></div><p>Orders, quotes, collaborations and training. WhatsApp is the fastest way to reach us.</p></div>
+      <div class="contact">
+        <div class="cbox"><span class="eyebrow">Call</span><span class="big" id="phoneTxt">+91 96293 96144</span>
+          <div class="row"><button class="btn ghost sm" type="button" id="copyPhone">Copy number</button></div></div>
+        <div class="cbox"><span class="eyebrow">WhatsApp</span><span class="big">Message us</span>
+          <div class="row"><a class="btn sm" id="waContact" target="_blank" rel="noopener">Open WhatsApp</a></div></div>
+        <div class="cbox"><span class="eyebrow">Workshop</span><span class="big">Coimbatore, Tamil Nadu</span><span class="hint">Pickup by appointment. Courier across India.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 UVIRA Robotics, Coimbatore</span><span>Drone frames · Propellers · Launch pads · Robo race · Machining · Laser · 3D printing</span></div></footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Cart">
+  <header><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="checkout">
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <span class="hint">Shipping is added when we confirm your order.</span>
+    <div class="two">
+      <div class="field"><label for="cName">Name</label><input id="cName" autocomplete="name"></div>
+      <div class="field"><label for="cCity">City / PIN</label><input id="cCity" autocomplete="postal-code"></div>
+    </div>
+    <a class="btn" id="orderBtn" target="_blank" rel="noopener">Order on WhatsApp</a>
+    <span class="hint">Opens WhatsApp with your order typed out. Or call +91 96293 96144.</span>
+  </div>
+</aside>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+/* ===== EDIT HERE: phone number, products and prices ===== */
+const WHATSAPP = "919629396144";
+const CATS = [["all","All"],["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"],["race","Robo race"]];
+const PRODUCTS = [
+  {id:"uv5",  cat:"frame", name:"UV-5 Freestyle frame", badge:"Best seller", price:2499, specs:["5\" props · 225 mm diagonal","3K carbon, 5 mm arms","Fits 20×20 and 30×30 stacks"]},
+  {id:"uv3",  cat:"frame", name:"UV-3 Cinewhoop frame", price:1899, specs:["3\" ducted props","Carbon + TPU guards","For indoor and cinematic flying"]},
+  {id:"uv7",  cat:"frame", name:"UV-7 Long range frame", price:3999, specs:["7\" props · 315 mm diagonal","6 mm arms, GPS mount","For 6S long range builds"]},
+  {id:"uv10", cat:"frame", name:"UV-10 Heavy lift frame", badge:"Custom sizes", price:6499, specs:["10\" props · X layout","Payload rails","For spraying and survey drones"]},
+  {id:"p5",   cat:"prop",  name:"5\" tri-blade props 5143", price:449, specs:["Set of 8 (4 CW + 4 CCW)","Polycarbonate","For UV-5 and other 5\" quads"]},
+  {id:"p7",   cat:"prop",  name:"7\" bi-blade props 7035", price:599, specs:["Set of 4 (2 CW + 2 CCW)","Glass-filled nylon","Efficient long range cruise"]},
+  {id:"p10",  cat:"prop",  name:"10\" carbon-nylon props 1045", price:349, specs:["1 pair (CW + CCW)","Balanced","For heavy lift and trainers"]},
+  {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-photo.jpg", price:1499, specs:["Holds a 5\" quad at 45° for take-off","Tab-and-slot, flat-pack, no screws","Laser-cut glass-fibre sheet"]},
+  {id:"lpac", cat:"pad",   name:"FPV launch stand, acrylic", img:"img/launch-stand-render.jpg", price:999, specs:["Same 45° tab-and-slot design","Laser-cut clear acrylic","Light, for practice and display"]},
+  {id:"rkit", cat:"race",  name:"Robo race kit, ready to drive", badge:"With configurator", price:14999, specs:["Chassis, 4 motors, wheels","Gyro controller + BTS7960 drivers","Configured and tested before dispatch"]},
+  {id:"rch",  cat:"race",  name:"Robo race chassis", price:5999, specs:["Machined motor mounts","Wheel couplers included","Bring your own electronics"]},
+  {id:"rctl", cat:"race",  name:"UVIRA race controller", price:2999, specs:["Gyro-stabilised driving","FlySky PPM / iBUS","Set up in UVIRA Configurator"]},
+];
+const SERVICES = [
+  {name:"Combat robotics", text:"We design and build war bots, or machine the parts for yours: chassis, weapon hubs, armour and drive.", tags:["1.5 kg","8 kg","15 kg","60 kg"], svc:"Combat robot build", ico:'<path d="M4 18l8-12 8 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.5" fill="currentColor"/>'},
+  {name:"CNC machining", text:"Milled and turned parts from your CAD, from a single prototype to a small batch.", tags:["Aluminium","Delrin","Mild steel","Nylon"], svc:"CNC machining", ico:'<circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/>'},
+  {name:"Laser cutting", text:"Clean, accurate cuts and engraving for plates, enclosures, signs and kits.", tags:["Acrylic","MDF","Plywood","DXF / SVG"], svc:"Laser cutting", ico:'<path d="M12 3v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 16l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'},
+  {name:"3D printing", text:"Functional prints for mounts, ducts, guards and prototypes.", tags:["PLA","PETG","TPU","ABS"], svc:"3D printing", ico:'<rect x="5" y="14" width="14" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 14V9h6v5M12 9V4" fill="none" stroke="currentColor" stroke-width="2"/>'},
+  {name:"Custom drones", text:"Frames and flight controllers designed for your mission: survey, spraying, delivery or research.", tags:["Frame design","Flight controller","Testing"], svc:"Custom drone build", ico:'<circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="currentColor" stroke-width="2"/>'},
+  {name:"Training and workshops", text:"Hands-on drone and robotics sessions for schools, colleges and clubs.", tags:["Drone building","Robo race","FPV flying"], svc:"Training / workshop", ico:'<path d="M3 9l9-5 9 5-9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11v5c3 2 7 2 10 0v-5" fill="none" stroke="currentColor" stroke-width="2"/>'},
+];
+/* ======================================================== */
+
+const ICONS = {
+  frame:'<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="7" stroke-linecap="round"><line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></g><rect x="38" y="36" width="24" height="28" rx="4" fill="var(--surface)" stroke="currentColor" stroke-width="3"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"><circle cx="22" cy="22" r="16"/><circle cx="78" cy="22" r="16"/><circle cx="22" cy="78" r="16"/><circle cx="78" cy="78" r="16"/></g></svg>',
+  prop:'<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor" opacity=".85"><path d="M50 50C46 30 48 12 56 8c6 6 2 26-6 42z"/><path d="M50 50c18 8 31 21 29 30-9 2-23-12-29-30z"/><path d="M50 50c-14 13-31 18-37 11 3-9 22-13 37-11z"/></g><circle cx="50" cy="50" r="7" fill="var(--surface)" stroke="currentColor" stroke-width="3"/></svg>',
+  pad:'<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="56" rx="42" ry="26" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="50" cy="56" rx="30" ry="18" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M40 46v20M60 46v20M40 56h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>',
+  race:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="34" width="56" height="32" rx="6" fill="none" stroke="currentColor" stroke-width="4"/><g fill="currentColor"><rect x="10" y="24" width="14" height="20" rx="3"/><rect x="76" y="24" width="14" height="20" rx="3"/><rect x="10" y="56" width="14" height="20" rx="3"/><rect x="76" y="56" width="14" height="20" rx="3"/></g><path d="M50 42v16M42 50h16" stroke="currentColor" stroke-width="3"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+const wa = text => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text);
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("uvira-cart") || "{}") || {}; } catch(e) { cart = {}; }
+const save = () => { try { localStorage.setItem("uvira-cart", JSON.stringify(cart)); } catch(e) {} };
+
+let filter = "all";
+function renderChips(){
+  $("#chips").innerHTML = CATS.map(([k,l]) => `<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p => filter==="all" || p.cat===filter);
+  $("#grid").innerHTML = list.map(p => `
+    <article class="card">
+      <div class="pic">${p.badge?`<span class="badge">${p.badge}</span>`:""}${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:ICONS[p.cat]}</div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <ul class="specs">${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul>
+        <div class="buy">
+          <div class="price">${p.price?rupee(p.price):"Ask"}<small>${p.price?"incl. GST":"price on request"}</small></div>
+          <button class="btn sm" type="button" data-add="${p.id}">Add to cart</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+function renderServices(){
+  $("#svcGrid").innerHTML = SERVICES.map(s => `
+    <div class="svc">
+      <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">${s.ico}</svg></div>
+      <h3>${s.name}</h3><p>${s.text}</p>
+      <div class="tags">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+      <button class="btn ghost sm" type="button" data-service="${s.svc}">Get a quote</button>
+    </div>`).join("");
+}
+function renderCart(){
+  const ids = Object.keys(cart).filter(id => cart[id] > 0 && PRODUCTS.find(p=>p.id===id));
+  const count = ids.reduce((a,id)=>a+cart[id],0);
+  $("#cartCount").textContent = count;
+  let total = 0;
+  $("#items").innerHTML = ids.length ? ids.map(id => {
+    const p = PRODUCTS.find(x=>x.id===id); const sub = (p.price||0)*cart[id]; total += sub;
+    return `<div class="line"><span class="n">${p.name}</span><span class="p">${p.price?rupee(sub):"Ask"}</span>
+      <span class="p">${p.price?rupee(p.price)+" each":"price on request"}</span>
+      <span class="qty"><button type="button" data-dec="${id}" aria-label="One less">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="One more">+</button></span></div>`;
+  }).join("") : `<p class="empty">Your cart is empty. Add a frame, props or a race kit from the shop.</p>`;
+  $("#total").textContent = rupee(total);
+  const lines = ids.map(id => { const p = PRODUCTS.find(x=>x.id===id); return `• ${p.name} × ${cart[id]}${p.price?" = "+rupee(p.price*cart[id]):""}`; });
+  const msg = `Hello UVIRA Robotics, I want to order:\n${lines.join("\n")}\nTotal: ${rupee(total)} (plus shipping)\nName: ${$("#cName").value||"-"}\nCity / PIN: ${$("#cCity").value||"-"}`;
+  const btn = $("#orderBtn");
+  btn.href = wa(msg);
+  btn.style.pointerEvents = ids.length ? "" : "none";
+  btn.style.opacity = ids.length ? "" : ".5";
+  btn.setAttribute("aria-disabled", ids.length ? "false" : "true");
+}
+function toast(t){ const el=$("#toast"); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,1800); }
+function openCart(){ $("#drawer").hidden=false; $("#scrim").hidden=false; $("#closeCart").focus(); }
+function closeCart(){ $("#drawer").hidden=true; $("#scrim").hidden=true; $("#openCart").focus(); }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-cat],[data-add],[data-inc],[data-dec],[data-service],[data-jump]");
+  if(!t) return;
+  if(t.dataset.cat){ filter=t.dataset.cat; renderChips(); renderGrid(); }
+  if(t.dataset.jump){ filter=t.dataset.jump; renderChips(); renderGrid(); }
+  if(t.dataset.add){ const p=PRODUCTS.find(x=>x.id===t.dataset.add); cart[p.id]=(cart[p.id]||0)+1; save(); renderCart(); toast("Added: "+p.name); }
+  if(t.dataset.inc){ cart[t.dataset.inc]++; save(); renderCart(); }
+  if(t.dataset.dec){ cart[t.dataset.dec]--; if(cart[t.dataset.dec]<=0) delete cart[t.dataset.dec]; save(); renderCart(); }
+  if(t.dataset.service){ $("#qService").value=t.dataset.service; if(t.tagName==="BUTTON"){ document.getElementById("quote").scrollIntoView(); } $("#qMaterial").focus({preventScroll:true}); }
+});
+$("#openCart").onclick = openCart; $("#closeCart").onclick = closeCart; $("#scrim").onclick = closeCart;
+document.addEventListener("keydown", e => { if(e.key==="Escape" && !$("#drawer").hidden) closeCart(); });
+$("#cName").oninput = renderCart; $("#cCity").oninput = renderCart;
+
+$("#quoteForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim() || "-";
+  const msg = `Hello UVIRA Robotics, I need a quote.\nService: ${v("#qService")}\nMaterial: ${v("#qMaterial")}\nQuantity: ${v("#qQty")}\nNeeded by: ${v("#qNeed")}\nName: ${v("#qName")}\nCity: ${v("#qCity")}\nDetails: ${v("#qNotes")}\n(I will attach my drawing here.)`;
+  const a = document.createElement("a"); a.href = wa(msg); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+});
+$("#waContact").href = wa("Hello UVIRA Robotics, ");
+$("#copyPhone").onclick = () => {
+  const n = "+919629396144";
+  if(navigator.clipboard){ navigator.clipboard.writeText(n).then(()=>toast("Number copied"), ()=>selectPhone()); } else selectPhone();
+};
+function selectPhone(){ const r=document.createRange(); r.selectNodeContents($("#phoneTxt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Number selected, press Ctrl+C"); }
+
+renderChips(); renderGrid(); renderServices(); renderCart();
+</script>
+
+</body>
+</html>
