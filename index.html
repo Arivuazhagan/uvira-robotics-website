@@ -116,6 +116,11 @@ section{padding-block:72px}
 .pv-top{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 .pv-img{background:#ffffff;border:1px solid var(--line);border-radius:12px;aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;overflow:hidden}
 .pv-img img{width:100%;height:100%;object-fit:contain;padding:12px}
+.pv-media{display:grid;gap:10px;min-width:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.thumb{flex:none;width:72px;height:72px;border:2px solid var(--line);border-radius:8px;background:#ffffff;padding:2px;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.thumb[aria-pressed="true"]{border-color:var(--accent)}
 .pv-img svg{width:55%;color:var(--accent)}
 .pv-info{display:grid;gap:14px;min-width:0}
 .pv-info h1{font-size:clamp(26px,3.4vw,38px)}
@@ -444,7 +449,8 @@ const PRODUCTS = [
   {id:"p5",   cat:"prop",  name:"5\" tri-blade props 5143", price:449, specs:["Set of 8 (4 CW + 4 CCW)","Polycarbonate","For the UVIRA 5\" frame and other 5\" quads"],
     desc:"Durable 5 inch tri-blade props for freestyle and racing. Smooth, locked-in feel and good efficiency.",
     spec:[["Item type","Propeller"],["Size","5.1 × 4.3 × 3"],["Material","Polycarbonate"],["Quantity","8 (4 CW + 4 CCW)"],["Shaft hole","5 mm"],["Weight","4.2 g each"]]},
-  {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-render.jpg", render:true, price:1499, specs:["Holds a 5\" quad at 45° for take-off","Tab-and-slot, flat-pack, no screws","Laser-cut glass-fibre sheet"],
+  {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-render.jpg", render:true, price:1499,
+    gallery:["img/launch-stand-render.jpg","img/launch-stand-render2.jpg","img/launch-stand-side.jpg","img/launch-stand-bare.jpg","img/launch-stand-real.jpg"], specs:["Holds a 5\" quad at 45° for take-off","Tab-and-slot, flat-pack, no screws","Laser-cut glass-fibre sheet"],
     desc:"Holds your 5 inch quad at 45° for clean take-offs at the field or a race start line. Tab-and-slot design: slot it together in a minute, no screws or tools. We tried foam board and acrylic first; glass fibre was the one that survived field use.",
     spec:[["Item type","Launch stand"],["Material","Glass fibre (FR4)"],["Launch angle","45°"],["Fits","3 to 5 inch quads"],["Assembly","Tab-and-slot, tool-free"],["Weight","180 g"]]},
   {id:"rkit", cat:"race",  name:"Robo race kit, ready to drive", badge:"With configurator", price:14999, specs:["Chassis, 4 motors, wheels","Gyro controller + BTS7960 drivers","Configured and tested before dispatch"],
@@ -571,9 +577,10 @@ $("#copyPhone").onclick = () => {
 function selectPhone(){ const r=document.createRange(); r.selectNodeContents($("#phoneTxt")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Number selected, press Ctrl+C"); }
 
 /* ---- product page (opens at #p-<id>) ---- */
-let pvQty = 1, pvTab = "desc";
+let pvQty = 1, pvTab = "desc", pvPic = 0;
 function renderProduct(p){
   const catName = labelOf(p.cat), grp = groupOf(p.cat);
+  const pics = p.gallery || (p.img ? [p.img] : []);
   const rows = (p.spec && p.spec.length) ? p.spec : [["Item type", catName]];
   const panels = {
     desc: p.desc ? `<p>${p.desc}</p>` : `<ul class="specs" style="font-size:15px;gap:6px">${p.specs.map(s=>`<li>${s}</li>`).join("")}</ul><p class="soon">Full description coming soon.</p>`,
@@ -584,7 +591,10 @@ function renderProduct(p){
   $("#productView").innerHTML = `
     <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="#shop">Shop</a><span>/</span>${grp!==p.cat?`<a href="#shop" data-jump="${grp}">${labelOf(grp)}</a><span>/</span>`:""}<a href="#shop" data-jump="${p.cat}">${catName}</a><span>/</span><span>${p.name}</span></div>
     <div class="pv-top">
-      <div class="pv-img">${p.img?`<img src="${p.img}" alt="${p.name}">`:ICONS[p.cat]}</div>
+      <div class="pv-media">
+        <div class="pv-img">${pics.length?`<img src="${pics[pvPic]}" alt="${p.name}, photo ${pvPic+1} of ${pics.length}">`:ICONS[p.cat]}</div>
+        ${pics.length>1?`<div class="thumbs">${pics.map((src,i)=>`<button type="button" class="thumb" data-pic="${i}" aria-pressed="${i===pvPic}" aria-label="Show photo ${i+1}"><img src="${src}" alt=""></button>`).join("")}</div>`:""}
+      </div>
       <div class="pv-info">
         ${p.badge?`<span class="eyebrow">${p.badge}</span>`:""}
         <h1>${p.name}</h1>
@@ -606,12 +616,13 @@ function renderProduct(p){
   $("#pvInc").onclick = () => { pvQty++; renderProduct(p); };
   $("#pvAdd").onclick = () => { cart[p.id]=(cart[p.id]||0)+pvQty; save(); renderCart(); toast(`Added: ${p.name} × ${pvQty}`); };
   $("#productView").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { pvTab=b.dataset.tab; renderProduct(p); });
+  $("#productView").querySelectorAll("[data-pic]").forEach(b => b.onclick = () => { pvPic=+b.dataset.pic; renderProduct(p); });
 }
 function route(){
   const h = location.hash.slice(1);
   const p = h.startsWith("p-") && PRODUCTS.find(x=>x.id===h.slice(2));
   if(p){
-    pvQty = 1; pvTab = "desc"; renderProduct(p);
+    pvQty = 1; pvTab = "desc"; pvPic = 0; renderProduct(p);
     $("#productView").hidden = false; $("#top").hidden = true; window.scrollTo(0,0);
   } else {
     const wasProduct = !$("#productView").hidden;
