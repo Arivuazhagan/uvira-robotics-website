@@ -1,6 +1,7 @@
 <title>UVIRA Robotics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Drone frames, propellers, launch pads and robo race kits from Coimbatore. CNC machining, laser cutting, 3D printing and combat robot builds.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -165,6 +166,11 @@ section{padding-block:72px}
 .pv-lens{position:absolute;top:0;left:0;right:0;aspect-ratio:4/3;max-width:100%;background-color:#ffffff;background-repeat:no-repeat;background-size:250%;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,26,43,.18);z-index:5;pointer-events:none}
 @media (hover:hover) and (pointer:fine) and (min-width:821px){.pv-img{cursor:crosshair}}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.thumb-3d{display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);background:var(--accent-soft)!important}
+.pv-3d{position:absolute;inset:0;background:#ffffff;cursor:grab;touch-action:none}
+.pv-3d:active{cursor:grabbing}
+.pv-3d canvas{display:block;width:100%;height:100%}
+.pv-3d .msg{position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:12px;color:#56637a;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:6px;pointer-events:none}
 .thumb{flex:none;width:72px;height:72px;border:2px solid var(--line);border-radius:8px;background:#ffffff;padding:2px;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:contain;display:block}
 .thumb[aria-pressed="true"]{border-color:var(--accent)}
@@ -834,7 +840,7 @@ const PRODUCTS = [
   {id:"p5",   cat:"prop",  name:"5\" tri-blade props 5143", img:"img/props-5inch.jpg", render:true, price:150, specs:["Set of 4 (2 CW + 2 CCW)","Polycarbonate","For the UVIRA 5\" frame and other 5\" quads"],
     desc:"Durable 5 inch tri-blade props for freestyle and racing. Smooth, locked-in feel and good efficiency.",
     spec:[["Item type","Propeller"],["Size","5.1 × 4.3 × 3"],["Material","Polycarbonate"],["Quantity","4 (2 CW + 2 CCW)"],["Shaft hole","5 mm"],["Weight","4.2 g each"]]},
-  {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-v2-iso.jpg", render:true, price:750,
+  {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-v2-iso.jpg", render:true, model:"models/launch-stand.obj", price:750,
     gallery:["img/launch-stand-v2-iso.jpg","img/launch-stand-v2-iso2.jpg","img/launch-stand-v2-front.jpg","img/launch-stand-v2-side.jpg","img/launch-stand-v2-top.jpg","img/launch-stand-real.jpg","img/launch-stand-parts.jpg"], specs:["Holds a 5\" drone at 45° for take-off","6 laser-cut GFRP parts, 3 mm","Slides together, 3 width positions"],
     desc:"A laser-cut launch pad that holds a 5 inch drone at 45° for clean take-offs at the field or a race start line. Designed in Autodesk Fusion by Team UVIRA.\n\nAll six parts are cut from 3 mm glass fibre (GFRP) and slide together through 3.2 mm slots, so it packs flat and assembles in a minute. The two side supports can sit in three positions (inner, middle or outer) to suit your drone. We tried foam board and acrylic first; glass fibre was the one that survived field use.\n\nIn the box: plate, left and right side supports, rear bar, horizontal bar and key.",
     spec:[["Item type","Drone launch pad"],["For","5 inch drones"],["Launch angle","45°"],["Material","GFRP (glass fibre), 3 mm sheet"],["Parts","6 (plate, vertical L, vertical R, rear bar, horizontal bar, key)"],["Plate","145.0 × 168.0 mm"],["Side supports (L and R)","142.1 × 134.3 mm each"],["Horizontal bar","175.0 × 18.0 mm"],["Rear bar","145.0 × 17.7 mm"],["Key","46.0 × 10.0 mm"],["Assembly","Slot-together, 3.2 mm slots (0.1 mm clearance)"],["Width positions","3 (inner, middle, outer)"],["Designed in","Autodesk Fusion, Team UVIRA"]]},
@@ -978,7 +984,7 @@ function renderProduct(p){
     <div class="pv-top">
       <div class="pv-media">
         <div class="pv-img">${pics.length?`<img src="${pics[pvPic]}" alt="${p.name}, photo ${pvPic+1} of ${pics.length}">`:ICONS[p.cat]}</div>
-        ${pics.length>1?`<div class="thumbs">${pics.map((src,i)=>`<button type="button" class="thumb" data-pic="${i}" aria-pressed="${i===pvPic}" aria-label="Show photo ${i+1}"><img src="${src}" alt=""></button>`).join("")}</div>`:""}
+        ${(pics.length>1||p.model)?`<div class="thumbs">${pics.map((src,i)=>`<button type="button" class="thumb" data-pic="${i}" aria-pressed="${i===pvPic}" aria-label="Show photo ${i+1}"><img src="${src}" alt=""></button>`).join("")}${p.model?`<button type="button" class="thumb thumb-3d" data-3d aria-pressed="false" aria-label="Show interactive 3D model">3D</button>`:""}</div>`:""}
       </div>
       <div class="pv-info">
         <div class="pv-lens" hidden aria-hidden="true"></div>
@@ -1004,18 +1010,27 @@ function renderProduct(p){
   $("#productView").querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { pvTab=b.dataset.tab; renderProduct(p); });
   /* gallery: hover or click a thumbnail to switch; hover the big photo to zoom */
   const box = $("#productView .pv-img"), big = box.querySelector("img");
+  const b3d = $("#productView [data-3d]");
+  const exit3D = () => { if(box.view3d){ box.view3d(); box.view3d = null; } if(b3d) b3d.setAttribute("aria-pressed","false"); };
   const show = i => {
+    exit3D();
     pvPic = i; if(!big) return;
     big.src = pics[i]; big.alt = `${p.name}, photo ${i+1} of ${pics.length}`;
     $("#productView").querySelectorAll("[data-pic]").forEach(t => t.setAttribute("aria-pressed", String(+t.dataset.pic===i)));
   };
-  $("#productView").querySelectorAll("[data-pic]").forEach(b => { b.onclick = () => show(+b.dataset.pic); b.onmouseenter = () => show(+b.dataset.pic); });
+  $("#productView").querySelectorAll("[data-pic]").forEach(b => { b.onclick = () => show(+b.dataset.pic); b.onmouseenter = () => { if(!box.view3d) show(+b.dataset.pic); }; });
+  if(b3d) b3d.onclick = () => {
+    if(box.view3d) return;
+    $("#productView").querySelectorAll("[data-pic]").forEach(t => t.setAttribute("aria-pressed","false"));
+    b3d.setAttribute("aria-pressed","true");
+    box.view3d = show3D(box, p.model);
+  };
   /* zoom panel: the photo itself never zooms; an enlarged view opens beside it (desktop mouse only) */
   const lens = $("#productView .pv-lens");
   const canZoom = () => matchMedia("(hover:hover) and (pointer:fine) and (min-width:821px)").matches;
   if(big && lens){
     box.onmousemove = e => {
-      if(!canZoom()) return;
+      if(!canZoom() || box.view3d) return;
       const r = box.getBoundingClientRect();
       const x = Math.min(100, Math.max(0, (e.clientX-r.left)/r.width*100)), y = Math.min(100, Math.max(0, (e.clientY-r.top)/r.height*100));
       lens.style.backgroundImage = `url("${pics[pvPic]}")`;
@@ -1024,6 +1039,53 @@ function renderProduct(p){
     };
     box.onmouseleave = () => { lens.hidden = true; };
   }
+}
+/* ---- interactive 3D model (three.js, loaded only when the 3D button is clicked) ----
+   Shows an OBJ exported from Fusion (mm, Y up). Drag to rotate, scroll / pinch to zoom.
+   Returns a function that removes the viewer. */
+function show3D(box, url){
+  const host = document.createElement("div"); host.className = "pv-3d";
+  host.innerHTML = '<span class="msg">Loading 3D model…</span>';
+  box.appendChild(host);
+  let stop = false, cleanup = () => {};
+  (async () => {
+    try {
+      const THREE = await import("three");
+      const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
+      const { OrbitControls } = await import("three/addons/controls/OrbitControls.js");
+      if(stop) return;
+      const w = () => host.clientWidth, h = () => host.clientHeight;
+      const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(w(), h());
+      host.prepend(renderer.domElement);
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(35, w()/h(), 1, 5000);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xb7c4d6, 1.6));
+      const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(300, 500, 400); scene.add(sun);
+      const obj = await new OBJLoader().loadAsync(url);
+      if(stop){ renderer.dispose(); return; }
+      const mat = new THREE.MeshStandardMaterial({ color:0x7cc46a, roughness:.55, metalness:.05, side:THREE.DoubleSide });
+      const edgeMat = new THREE.LineBasicMaterial({ color:0x24452a });
+      obj.traverse(m => { if(m.isMesh){ m.material = mat; m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), edgeMat)); } });
+      const pivot = new THREE.Group(); pivot.add(obj); scene.add(pivot);
+      const bb = new THREE.Box3().setFromObject(pivot), c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3());
+      obj.position.sub(c); obj.position.y += size.y/2;   /* sit on the ground, centred */
+      const r = Math.max(size.x, size.y, size.z);
+      const grid = new THREE.GridHelper(r*2.4, 24, 0xc9d3e6, 0xe3e9f3); scene.add(grid);
+      cam.position.set(r*1.3, r*1.0, r*1.6);
+      const ctl = new OrbitControls(cam, renderer.domElement);
+      ctl.target.set(0, size.y*0.45, 0); ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
+      ctl.minDistance = r*0.8; ctl.maxDistance = r*5; ctl.maxPolarAngle = Math.PI*0.495;
+      ctl.addEventListener("start", () => { ctl.autoRotate = false; });
+      host.querySelector(".msg").textContent = "Drag to rotate · scroll to zoom";
+      const ro = new ResizeObserver(() => { renderer.setSize(w(), h()); cam.aspect = w()/h(); cam.updateProjectionMatrix(); }); ro.observe(host);
+      let raf; const loop = () => { ctl.update(); renderer.render(scene, cam); raf = requestAnimationFrame(loop); }; loop();
+      cleanup = () => { cancelAnimationFrame(raf); ro.disconnect(); ctl.dispose(); renderer.dispose(); };
+    } catch(err){
+      const m = host.querySelector(".msg"); if(m) m.textContent = "3D view could not load. Please use the photos.";
+    }
+  })();
+  return () => { stop = true; cleanup(); host.remove(); };
 }
 function route(){
   const h = location.hash.slice(1);
