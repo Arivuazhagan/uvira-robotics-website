@@ -1,6 +1,6 @@
 <title>UVIRA Robotics</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Drone frames, propellers, launch pads and robo race kits from Coimbatore. CNC machining, laser cutting, 3D printing and combat robot builds.">
+<meta name="description" content="Drone frames, propellers, launch pads and flight controllers from Coimbatore. CNC machining, laser cutting, 3D printing and combat robot builds.">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,6 +101,7 @@ nav a:hover{color:var(--ink);background:var(--accent-soft)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;pointer-events:none;border-radius:6px}
 .slide.on{opacity:1;pointer-events:auto}
 .slide svg{width:100%;height:100%}
+.dots[hidden]{display:none!important}
 .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .dot{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 10px;font-family:var(--mono);font-size:12px;color:var(--muted);cursor:pointer}
 .dot:hover{border-color:var(--accent);color:var(--accent)}
@@ -313,14 +314,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
 
       <div class="hero-foot">
-        <p class="lead">Buy drone frames, propellers, launch pads and robo race kits. Or send us your drawing and we will machine, laser cut or 3D print it for you.</p>
+        <p class="lead">Buy drone frames, propellers, launch pads and flight controllers. Or send us your drawing and we will machine, laser cut or 3D print it for you.</p>
         <div class="ctas">
           <a class="btn" href="#shop">Shop parts</a>
           <a class="btn ghost" href="#quote">Get a quote</a>
         </div>
       </div>
       <figure class="blueprint carousel dots-strip" style="margin:0" aria-roledescription="carousel" aria-label="What we build">
-       <h2 class="show-title">Robotics</h2>
+       <h2 class="show-title">Drones</h2>
        <div class="stage">
         <!-- 1. DRONE -->
         <a class="slide on" href="#shop" data-jump="drone" data-cap="UVIRA 5&quot; FPV FRAME · TOP VIEW" aria-label="Drones: see drone parts in the shop">
@@ -335,6 +336,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <text x="200" y="40" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">5" prop</text>
         </svg></a>
 
+       </div>
+        <figcaption class="cap"><span class="slide-cap">UVIRA 5" FPV FRAME · TOP VIEW</span><span>TAP TO SHOP →</span></figcaption>
+        <div class="dots" role="tablist" aria-label="Choose a drawing">
+          <button type="button" class="dot" role="tab" aria-selected="true">Drone</button>
+        </div>
+      </figure>
+      <!-- HIDDEN on the owner's request (30 Dec 2026): other robot drawings and their name buttons. To show one again, move its <a class="slide"> into .stage and its button into .dots above. -->
+      <template id="hiddenSlides">
         <!-- 2. FIXED WING (top view) -->
         <a class="slide" href="#shop" data-jump="wing" data-cap="FIXED WING · TOP VIEW" aria-label="Fixed wing: see fixed wing products in the shop">
         <svg viewBox="0 0 400 320" role="img" aria-label="Top view drawing of a fixed wing plane">
@@ -462,10 +471,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <text x="96" y="104" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent)">IMU</text>
           <line x1="122" y1="100" x2="186" y2="104" stroke="var(--accent)" stroke-width="1.5"/>
         </svg></a>
-       </div>
-        <figcaption class="cap"><span class="slide-cap">UVIRA 5" FPV FRAME · TOP VIEW</span><span>TAP TO SHOP →</span></figcaption>
-        <div class="dots" role="tablist" aria-label="Choose a drawing">
-          <button type="button" class="dot" role="tab" aria-selected="true">Drone</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Fixed wing</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Race bot</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Boat</button>
@@ -473,8 +478,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <button type="button" class="dot" role="tab" aria-selected="false">Ornithopter</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Fish robot</button>
           <button type="button" class="dot" role="tab" aria-selected="false">Balancing</button>
-        </div>
-      </figure>
+      </template>
 
       <figure class="blueprint carousel" style="margin:0" aria-roledescription="carousel" aria-label="Machining services">
        <h2 class="show-title">Machining</h2>
@@ -744,7 +748,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div>
         <div class="eyebrow">UVIRA Configurator</div>
         <h2 style="font-size:clamp(28px,3.6vw,40px);margin-top:8px">Set up your robot from the browser</h2>
-        <p style="color:var(--muted);margin-top:14px;max-width:52ch">Every UVIRA race kit and controller works with our free configurator. Plug in the USB cable, open it in Chrome or Edge, and follow the tabs.</p>
+        <p style="color:var(--muted);margin-top:14px;max-width:52ch">UVIRA race robot controllers work with our free configurator. Plug in the USB cable, open it in Chrome or Edge, and follow the tabs.</p>
         <ul>
           <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Calibrate the gyro</b> so the bot drives straight.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Map your radio</b>: FlySky PPM or iBUS, arm and invert switches.</span></li>
@@ -752,8 +756,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Update firmware</b> without installing Arduino.</span></li>
         </ul>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
-          <a class="btn" href="#shop" data-jump="race">See race kits</a>
-          <a class="btn ghost" href="#contact">Ask for access</a>
+          <a class="btn" href="#contact">Ask for access</a>
         </div>
       </div>
       <div class="screen" aria-hidden="true">
@@ -804,7 +807,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 UVIRA Robotics, Coimbatore</span><span>Drone frames · Propellers · Launch pads · Robo race · Machining · Laser · 3D printing</span></div></footer>
+<footer><div class="wrap"><span>© 2026 UVIRA Robotics, Coimbatore</span><span>Drone frames · Propellers · Launch pads · Flight controllers · Machining · Laser · 3D printing</span></div></footer>
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" hidden aria-label="Cart">
@@ -827,39 +830,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ===== EDIT HERE: phone number, products and prices ===== */
 const WHATSAPP = "919629396144";
 /* Main categories (top row). A category listed in SUBS gets a second row of sub-categories. */
-const GROUPS = [["all","All"],["drone","Drone / Multirotor"],["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"],["fish","Fish robot"],["balance","Balancing robot"]];
+const GROUPS = [["drone","Drone / Multirotor"]];
+/* Hidden for now (no products yet): ["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"],["fish","Fish robot"],["balance","Balancing robot"] */
 const SUBS = { drone: [["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"],["fc","Flight controllers"]] };
 const PRODUCTS = [
-  /* NOTE: desc and spec below are DUMMY sample content. Replace with real details. */
+  /* Real details only. Unknown price: price:null. Unknown text: desc:"" (the page says "coming soon"). */
   /* Uvira Farm Flight: real details from the owner's brochure (Dec 2026). No price given yet, so price:null shows "Price on request". */
   {id:"uff",  cat:"fc", name:"Uvira Farm Flight controller", badge:"Made in India", img:"img/farm-flight-iso.jpg", render:true, price:null,
     brochure:"docs/uvira-farm-flight-brochure.pdf",
     gallery:["img/farm-flight-iso.jpg","img/farm-flight-iso2.jpg","img/farm-flight-top.jpg","img/farm-flight-configurator.jpg","img/farm-flight-phone.jpg"], specs:["For six-motor farm spray drones","Stabilize, altitude hold and Loiter","For testing and R&amp;D only"],
-    desc:"The farm drone brain, designed in India. It keeps a six-motor spray drone level, holds its height and holds its place.\n\nStabilize: the drone stays level when you let go of the sticks.\nAltitude hold: a barometer holds the height, so the pilot can watch the crop.\nLoiter: GPS and compass hold the drone at one place, nose steady.\n\nSet it up from your phone or laptop over its own Wi-Fi. No cable, no internet, no app to install. Calibrate, set the radio and switches, tune, save flight records and load new firmware from the browser.\n\nAll three modes have flown on a 20-litre spray hexacopter, so far with an empty tank. Automatic landing when the radio signal is lost has been tested on the ground without propellers, not yet in the air.\n\nPlanned, not in the product yet: return to home, waypoints, spray control, tank level and flow, resume after refill, terrain follow, geofence and battery monitoring.\n\nFor testing and R&amp;D in farming only. Not certified by DGCA or any other authority. Product pictures are 3D models; screens show demo data.",
-    spec:[["Item type","Flight controller for farm drones"],["Processor","ESP32-S3, dual core, 16 MB flash"],["Motion sensor","MPU6500 gyro and accelerometer"],["Height sensor","DPS310 barometer"],["GPS and compass","External module, u-blox M9 or newer"],["Drone type","Hexacopter, six motors"],["ESC signal","PWM, up to 400 Hz"],["Output pins","10 (six used for motors today)"],["Radio receiver","FlySky iBUS"],["Wireless","2.4 GHz Wi-Fi, made by the board"],["Cable","USB-C (needed for the motor test)"],["Box size","75 × 61 × 22 mm"],["Certification","None. Testing and R&amp;D use only"]]},
-  {id:"uv5",  cat:"frame", name:"UVIRA 5\" FPV frame", badge:"Best seller", img:"img/frame-5inch.jpg", render:true, price:2499,
+    desc:"A flight controller for farm drones, designed in India. It keeps a six-motor spray drone level, holds its height and holds its place.\n\nStabilize: the drone stays level when you let go of the sticks.\nAltitude hold: holds the height by itself, so the pilot can watch the crop.\nLoiter: GPS and compass hold the drone at one place, nose steady.\n\nSet it up from your phone or laptop over its own Wi-Fi. No cable, no internet, no app to install. Calibrate, set the radio and switches, tune, save flight records and load new firmware from the browser.\n\nStill in testing: automatic landing when the radio signal is lost has been tested on the ground without propellers, not yet in the air.\n\nComing next, not in the product yet: autonomous mission. Mark the field, and the drone flies the rows by itself, then comes home to refill.\n\nFor testing and R&amp;D in farming only. Not certified by DGCA or any other authority. Product pictures are 3D models; screens show demo data.",
+    spec:[["Item type","Flight controller for farm drones"],["Processor","ESP32-S3, dual core, 16 MB flash"],["Motion sensor","MPU6500 gyro and accelerometer"],["Height sensor","DPS310 barometer"],["GPS and compass","External module, u-blox M9 or newer"],["Drone type","Hexacopter, six motors"],["ESC signal","PWM, up to 400 Hz"],["Output pins","10 (six used for motors)"],["Radio receiver","FlySky iBUS"],["Wireless","2.4 GHz Wi-Fi, made by the board"],["Cable","USB-C (needed for the motor test)"],["Box size","75 × 61 × 22 mm"],["Certification","None. Testing and R&amp;D use only"]]},
+  {id:"uv5",  cat:"frame", name:"UVIRA 5\" FPV frame", img:"img/frame-5inch.jpg", render:true, price:null,
     gallery:["img/frame-5inch.jpg","img/frame-5inch-top.jpg","img/frame-5inch-bottom.jpg"], specs:["For 5\" props, X layout","Fits 20×20 and 30.5×30.5 mm stacks","5 mm arms, 2 mm top and bottom plates"],
     desc:"A 5 inch X frame designed in Autodesk Fusion by Team UVIRA. Two 5 mm arm pieces are clamped between a 2 mm bottom plate and a 2 mm top plate with four M3 screws.\n\nThe bottom plate takes both 20×20 and 30.5×30.5 mm flight-controller stacks, so it fits most 5 inch electronics. Each motor mount has four M3 holes and a 7 mm centre hole.\n\nFrame parts: 2 arm pieces, top plate and bottom plate.",
     spec:[["Item type","Drone frame"],["For","5 inch props"],["Layout","X"],["Arms","2 pieces, 5 mm thick, 117.7 × 122.1 mm each"],["Top plate","80.0 × 40.0 mm, 2 mm thick"],["Bottom plate","82.0 × 43.0 mm, 2 mm thick"],["Flight controller / stack","20 × 20 mm and 30.5 × 30.5 mm, M3"],["Motor mount","4 × M3 holes (16 × 16 mm), Ø7 mm centre hole"],["Plate screws","4 × M3"],["Designed in","Autodesk Fusion, Team UVIRA"]]},
-  {id:"uv3",  cat:"frame", name:"UVIRA Whoop frame", badge:"New", img:"img/whoop-frame.jpg", render:true, price:3500, specs:["3\" props, full ring guards","Carbon fibre plates and guards","For indoor and cinematic flying"],
-    desc:"A 3 inch cinewhoop frame with full ring guards, so it can fly close to people, walls and objects. Carbon fibre plates and guards keep it stiff and light, and the open centre gives space for an HD camera.\n\nIn the box: frame plates, 4 guard rings, standoffs and all screws.",
-    spec:[["Item type","Drone frame"],["Model name","UVIRA Whoop 3"],["Material","Carbon fibre"],["Color","Black"],["Wheelbase","150 mm"],["Prop size","3 inch"],["Compatibility","FC: 20×20 / 25.5×25.5 mm · Motors: 14XX–18XX · Camera: 19×19 mm · Battery: 4S 650–850 mAh"],["Weight","68 g"],["Bottom plate thickness","2.5 mm"],["Top plate thickness","2 mm"],["Guard thickness","2 mm"],["Motor mount holes","9–12 mm, M2"],["Shipping weight","0.25 kg"],["Shipping dimensions","24 × 16 × 5 cm"]]},
-  {id:"p5",   cat:"prop",  name:"5\" tri-blade props 5143", img:"img/props-5inch.jpg", render:true, price:150, specs:["Set of 4 (2 CW + 2 CCW)","Polycarbonate","For the UVIRA 5\" frame and other 5\" quads"],
-    desc:"Durable 5 inch tri-blade props for freestyle and racing. Smooth, locked-in feel and good efficiency.",
-    spec:[["Item type","Propeller"],["Size","5.1 × 4.3 × 3"],["Material","Polycarbonate"],["Quantity","4 (2 CW + 2 CCW)"],["Shaft hole","5 mm"],["Weight","4.2 g each"]]},
+  {id:"uv3",  cat:"frame", name:"UVIRA Whoop frame", badge:"New", img:"img/whoop-frame.jpg", render:true, price:3500, specs:["3\" props, full ring guards","Carbon fibre plates and guards"],
+    desc:"",
+    spec:[["Item type","Drone frame"],["Prop size","3 inch"],["Material","Carbon fibre"]]},
+  {id:"p5",   cat:"prop",  name:"5\" tri-blade props", img:"img/props-5inch.jpg", render:true, price:150, specs:["Set of 4 (2 CW + 2 CCW)","For the UVIRA 5\" frame and other 5\" quads"],
+    desc:"",
+    spec:[["Item type","Propeller"],["Size","5 inch, three blades"],["Quantity","4 (2 CW + 2 CCW)"]]},
   {id:"lpgf", cat:"pad",   name:"FPV launch stand, glass fibre", badge:"Field tested", img:"img/launch-stand-v2-iso.jpg", render:true, price:750,
     gallery:["img/launch-stand-v2-iso.jpg","img/launch-stand-v2-iso2.jpg","img/launch-stand-v2-front.jpg","img/launch-stand-v2-side.jpg","img/launch-stand-v2-top.jpg","img/launch-stand-real.jpg","img/launch-stand-parts.jpg"], specs:["Holds a 5\" drone at 45° for take-off","6 laser-cut GFRP parts, 3 mm","Slides together, 3 width positions"],
     desc:"A laser-cut launch pad that holds a 5 inch drone at 45° for clean take-offs at the field or a race start line. Designed in Autodesk Fusion by Team UVIRA.\n\nAll six parts are cut from 3 mm glass fibre (GFRP) and slide together through 3.2 mm slots, so it packs flat and assembles in a minute. The two side supports can sit in three positions (inner, middle or outer) to suit your drone. We tried foam board and acrylic first; glass fibre was the one that survived field use.\n\nIn the box: plate, left and right side supports, rear bar, horizontal bar and key.",
     spec:[["Item type","Drone launch pad"],["For","5 inch drones"],["Launch angle","45°"],["Material","GFRP (glass fibre), 3 mm sheet"],["Parts","6 (plate, vertical L, vertical R, rear bar, horizontal bar, key)"],["Plate","145.0 × 168.0 mm"],["Side supports (L and R)","142.1 × 134.3 mm each"],["Horizontal bar","175.0 × 18.0 mm"],["Rear bar","145.0 × 17.7 mm"],["Key","46.0 × 10.0 mm"],["Assembly","Slot-together, 3.2 mm slots (0.1 mm clearance)"],["Width positions","3 (inner, middle, outer)"],["Designed in","Autodesk Fusion, Team UVIRA"]]},
-  {id:"rkit", cat:"race",  name:"Robo race kit, ready to drive", badge:"With configurator", price:14999, specs:["Chassis, 4 motors, wheels","Gyro controller + BTS7960 drivers","Configured and tested before dispatch"],
-    desc:"A complete robo race bot, assembled, configured and test-driven before dispatch. The gyro controller keeps it straight at full speed, and you can tune it from the UVIRA Configurator in your browser.",
-    spec:[["Item type","Robo race kit"],["Motors","4 × Johnson DC motors"],["Drivers","2 × BTS7960"],["Controller","UVIRA race controller (gyro)"],["Radio","FlySky, PPM or iBUS (radio not included)"],["Battery","3S LiPo (not included)"],["Weight","2.5 kg"]]},
-  {id:"rch",  cat:"race",  name:"Robo race chassis", price:5999, specs:["Machined motor mounts","Wheel couplers included","Bring your own electronics"],
-    desc:"The same chassis we race with, without electronics. Machined motor mounts and wheel couplers included.",
-    spec:[["Item type","Robo race chassis"],["Material","Aluminium and glass fibre"],["Motor mounts","For 4 Johnson DC motors"],["Includes","Chassis, mounts, couplers, fasteners"]]},
-  {id:"rctl", cat:"race",  name:"UVIRA race controller", price:2999, specs:["Gyro-stabilised driving","FlySky PPM / iBUS","Set up in UVIRA Configurator"],
-    desc:"A gyro-stabilised controller that keeps your race bot straight and stops the motors if the radio signal is lost. Set it up over USB with the UVIRA Configurator.",
-    spec:[["Item type","Robot controller"],["Board","Arduino Leonardo based"],["Gyro","MPU6050"],["Receiver input","PPM or iBUS"],["Motor outputs","2 channels (ESC or BTS7960)"],["Setup","UVIRA Configurator (Chrome / Edge)"]]},
 ];
 const SERVICES = [
   {name:"Combat robotics", text:"We design and build war bots, or machine the parts for yours: chassis, weapon hubs, armour and drive.", tags:["1.5 kg","8 kg","15 kg","60 kg"], svc:"Combat robot build", ico:'<path d="M4 18l8-12 8 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="14" r="2.5" fill="currentColor"/>'},
@@ -885,7 +880,7 @@ let cart = {};
 try { cart = JSON.parse(localStorage.getItem("uvira-cart") || "{}") || {}; } catch(e) { cart = {}; }
 const save = () => { try { localStorage.setItem("uvira-cart", JSON.stringify(cart)); } catch(e) {} };
 
-let filter = "all";
+let filter = GROUPS[0][0];
 const groupOf = k => { for(const g in SUBS){ if(SUBS[g].some(s=>s[0]===k)) return g; } return k; };
 const labelOf = k => { const all = GROUPS.concat(...Object.values(SUBS)); return (all.find(c=>c[0]===k)||[,""])[1]; };
 function renderChips(){
@@ -933,7 +928,7 @@ function renderCart(){
     return `<div class="line"><span class="n">${p.name}</span><span class="p">${p.price?rupee(sub):"Ask"}</span>
       <span class="p">${p.price?rupee(p.price)+" each":"price on request"}</span>
       <span class="qty"><button type="button" data-dec="${id}" aria-label="One less">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="One more">+</button></span></div>`;
-  }).join("") : `<p class="empty">Your cart is empty. Add a frame, props or a race kit from the shop.</p>`;
+  }).join("") : `<p class="empty">Your cart is empty. Add a frame, props or a launch stand from the shop.</p>`;
   $("#total").textContent = rupee(total);
   const lines = ids.map(id => { const p = PRODUCTS.find(x=>x.id===id); return `• ${p.name} × ${cart[id]}${p.price?" = "+rupee(p.price*cart[id]):""}`; });
   const msg = `Hello UVIRA Robotics, I want to order:\n${lines.join("\n")}\nTotal: ${ids.some(id => !PRODUCTS.find(x=>x.id===id).price) ? (total?rupee(total)+" + ":"")+"please send the price" : rupee(total)} (plus shipping)\nName: ${$("#cName").value||"-"}\nCity / PIN: ${$("#cCity").value||"-"}`;
@@ -1131,6 +1126,7 @@ window.addEventListener("hashchange", route);
 document.querySelectorAll(".carousel").forEach((fig, n) => {
   const slides = [...fig.querySelectorAll(".slide")], dots = [...fig.querySelectorAll(".dot")], cap = fig.querySelector(".slide-cap");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(slides.length < 2){ const d = fig.querySelector(".dots"); if(d) d.hidden = true; return; }   /* one drawing: no names, arrows or auto-slide */
   let cur = 0, timer = null, strip = null;
   /* Robotics: put the names in one scrollable row with ‹ › buttons either side */
   if(fig.classList.contains("dots-strip")){
