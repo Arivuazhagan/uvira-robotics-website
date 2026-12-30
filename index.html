@@ -159,6 +159,7 @@ section{padding-block:72px}
 .card a.open{text-decoration:none;color:inherit;display:block}
 .card a.open:hover h3{color:var(--accent)}
 /* product page */
+.pv-doc{color:var(--accent);font-weight:600;justify-self:start}
 .pv{padding-block:28px 72px}
 .crumbs{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .crumbs a{color:var(--accent);text-decoration:none}
@@ -170,7 +171,7 @@ section{padding-block:72px}
 .pv-info{position:relative}
 .pv-lens{position:absolute;top:0;left:0;right:0;aspect-ratio:4/3;max-width:100%;background-color:#ffffff;background-repeat:no-repeat;background-size:250%;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(15,26,43,.18);z-index:5;pointer-events:none}
 @media (hover:hover) and (pointer:fine) and (min-width:821px){.pv-img{cursor:crosshair}}
-.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:2px}
 .thumb-3d{display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;color:var(--accent);background:var(--accent-soft)!important}
 .pv-3d{position:absolute;inset:0;background:#ffffff;cursor:grab;touch-action:none}
 .pv-3d:active{cursor:grabbing}
@@ -834,9 +835,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 const WHATSAPP = "919629396144";
 /* Main categories (top row). A category listed in SUBS gets a second row of sub-categories. */
 const GROUPS = [["all","All"],["drone","Drone / Multirotor"],["wing","Fixed wing"],["line","Line follower"],["maze","Maze solver"],["race","Robo race"],["uw","Underwater robot"],["boat","Boat"],["orni","Ornithopter"],["fish","Fish robot"],["balance","Balancing robot"]];
-const SUBS = { drone: [["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"]] };
+const SUBS = { drone: [["frame","Drone frames"],["prop","Propellers"],["pad","Launch pads"],["fc","Flight controllers"]] };
 const PRODUCTS = [
   /* NOTE: desc and spec below are DUMMY sample content. Replace with real details. */
+  /* Uvira Farm Flight: real details from the owner's brochure (Dec 2026). No price given yet, so price:null shows "Price on request". */
+  {id:"uff",  cat:"fc", name:"Uvira Farm Flight controller", badge:"Made in India", img:"img/farm-flight-iso.jpg", render:true, price:null,
+    model:"models/farm-flight.obj", modelStyle:{colors:{base:0xf09a42, lid:0x1f6fa3, pins:0xcdb67a, board:0x1c5d8c}, noEdges:["pins"], sticker:"models/farm-flight-sticker.png"},
+    brochure:"docs/uvira-farm-flight-brochure.pdf",
+    gallery:["img/farm-flight-iso.jpg","img/farm-flight-iso2.jpg","img/farm-flight-top.jpg","img/farm-flight-inside.jpg","img/farm-flight-configurator.jpg","img/farm-flight-phone.jpg"], specs:["For six-motor farm spray drones","Stabilize, altitude hold and Loiter","For testing and R&amp;D only"],
+    desc:"The farm drone brain, designed in India. It keeps a six-motor spray drone level, holds its height and holds its place.\n\nStabilize: the drone stays level when you let go of the sticks.\nAltitude hold: a barometer holds the height, so the pilot can watch the crop.\nLoiter: GPS and compass hold the drone at one place, nose steady.\n\nSet it up from your phone or laptop over its own Wi-Fi. No cable, no internet, no app to install. Calibrate, set the radio and switches, tune, save flight records and load new firmware from the browser.\n\nAll three modes have flown on a 20-litre spray hexacopter, so far with an empty tank. Automatic landing when the radio signal is lost has been tested on the ground without propellers, not yet in the air.\n\nPlanned, not in the product yet: return to home, waypoints, spray control, tank level and flow, resume after refill, terrain follow, geofence and battery monitoring.\n\nFor testing and R&amp;D in farming only. Not certified by DGCA or any other authority. Product pictures are 3D models; screens show demo data.",
+    spec:[["Item type","Flight controller for farm drones"],["Processor","ESP32-S3, dual core, 16 MB flash"],["Motion sensor","MPU6500 gyro and accelerometer"],["Height sensor","DPS310 barometer"],["GPS and compass","External module, u-blox M9 or newer"],["Drone type","Hexacopter, six motors"],["ESC signal","PWM, up to 400 Hz"],["Output pins","10 (six used for motors today)"],["Radio receiver","FlySky iBUS"],["Wireless","2.4 GHz Wi-Fi, made by the board"],["Cable","USB-C (needed for the motor test)"],["Box size","75 × 61 × 22 mm"],["Certification","None. Testing and R&amp;D use only"]]},
   {id:"uv5",  cat:"frame", name:"UVIRA 5\" FPV frame", badge:"Best seller", img:"img/frame-5inch.jpg", render:true, price:2499,
     gallery:["img/frame-5inch.jpg","img/frame-5inch-top.jpg","img/frame-5inch-bottom.jpg"], specs:["For 5\" props, X layout","Fits 20×20 and 30.5×30.5 mm stacks","5 mm arms, 2 mm top and bottom plates"],
     desc:"A 5 inch X frame designed in Autodesk Fusion by Team UVIRA. Two 5 mm arm pieces are clamped between a 2 mm bottom plate and a 2 mm top plate with four M3 screws.\n\nThe bottom plate takes both 20×20 and 30.5×30.5 mm flight-controller stacks, so it fits most 5 inch electronics. Each motor mount has four M3 holes and a 7 mm centre hole.\n\nFrame parts: 2 arm pieces, top plate and bottom plate.",
@@ -936,7 +944,9 @@ function renderCart(){
   }).join("") : `<p class="empty">Your cart is empty. Add a frame, props or a race kit from the shop.</p>`;
   $("#total").textContent = rupee(total);
   const lines = ids.map(id => { const p = PRODUCTS.find(x=>x.id===id); return `• ${p.name} × ${cart[id]}${p.price?" = "+rupee(p.price*cart[id]):""}`; });
-  const msg = `Hello UVIRA Robotics, I want to order:\n${lines.join("\n")}\nTotal: ${rupee(total)} (plus shipping)\nName: ${$("#cName").value||"-"}\nCity / PIN: ${$("#cCity").value||"-"}`;
+  const msg = `Hello UVIRA Robotics, I want to order:\n${lines.join("\n")}\nTotal: ${ids.some(id => !PRODUCTS.find(x=>x.id===id).price) ? (total?rupee(total)+" + ":"")+"please send the price" : rupee(total)} (plus shipping)\nName: ${$("#cName").value||"-"}\nCity / PIN: ${$("#cCity").value||"-"}`;
+  const unpriced = ids.some(id => !PRODUCTS.find(x=>x.id===id).price);
+  if(unpriced) $("#total").textContent = total ? rupee(total)+" + quote" : "On request";
   const btn = $("#orderBtn");
   btn.href = wa(msg);
   btn.style.pointerEvents = ids.length ? "" : "none";
@@ -1004,6 +1014,7 @@ function renderProduct(p){
           <button class="btn" type="button" id="pvAdd">Add to cart</button>
           <a class="btn ghost" target="_blank" rel="noopener" href="${wa(msg)}">Order on WhatsApp</a>
         </div>
+        ${p.brochure?`<a class="pv-doc" href="${p.brochure}" target="_blank" rel="noopener">Download the brochure (PDF)</a>`:""}
         <span class="hint">Shipping is confirmed on WhatsApp. Courier across India.</span>
       </div>
     </div>
@@ -1030,7 +1041,7 @@ function renderProduct(p){
     if(box.view3d) return;
     $("#productView").querySelectorAll("[data-pic]").forEach(t => t.setAttribute("aria-pressed","false"));
     b3d.setAttribute("aria-pressed","true");
-    box.view3d = show3D(box, p.model);
+    box.view3d = show3D(box, p.model, p.modelStyle);
   };
   /* zoom panel: the photo itself never zooms; an enlarged view opens beside it (desktop mouse only) */
   const lens = $("#productView .pv-lens");
@@ -1050,7 +1061,7 @@ function renderProduct(p){
 /* ---- interactive 3D model (three.js, loaded only when the 3D button is clicked) ----
    Shows an OBJ exported from Fusion (mm, Y up). Drag to rotate, scroll / pinch to zoom.
    Returns a function that removes the viewer. */
-function show3D(box, url){
+function show3D(box, url, style = {}){
   const host = document.createElement("div"); host.className = "pv-3d";
   host.innerHTML = '<span class="msg">Loading 3D model…</span>';
   box.appendChild(host);
@@ -1073,7 +1084,23 @@ function show3D(box, url){
       if(stop){ renderer.dispose(); return; }
       const mat = new THREE.MeshStandardMaterial({ color:0x7cc46a, roughness:.55, metalness:.05, side:THREE.DoubleSide });
       const edgeMat = new THREE.LineBasicMaterial({ color:0x24452a });
-      obj.traverse(m => { if(m.isMesh){ m.material = mat; m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), edgeMat)); } });
+      /* modelStyle (optional): colors per OBJ object name, noEdges list, and a PNG for the object named "sticker" */
+      const { colors = {}, noEdges = [], sticker } = style;
+      const meshes = []; obj.traverse(m => { if(m.isMesh) meshes.push(m); });
+      if(sticker){ meshes.filter(m => m.name === "sticker").forEach(m => m.visible = false); }
+      meshes.forEach(m => {
+        if(sticker && m.name === "sticker"){
+          new THREE.TextureLoader().load(sticker, tx => {
+            tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+            m.material = new THREE.MeshStandardMaterial({ map:tx, transparent:true, alphaTest:.5, roughness:.6, polygonOffset:true, polygonOffsetFactor:-2 });
+            m.visible = true;
+          });
+          return;
+        }
+        const col = colors[m.name];
+        m.material = col === undefined ? mat : new THREE.MeshStandardMaterial({ color:col, roughness:.55, metalness:.05, side:THREE.DoubleSide });
+        if(!noEdges.includes(m.name)) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), col === undefined ? edgeMat : new THREE.LineBasicMaterial({ color:0x14202f })));
+      });
       const pivot = new THREE.Group(); pivot.add(obj); scene.add(pivot);
       const bb = new THREE.Box3().setFromObject(pivot), c = bb.getCenter(new THREE.Vector3()), size = bb.getSize(new THREE.Vector3());
       obj.position.sub(c); obj.position.y += size.y/2;   /* sit on the ground, centred */

@@ -22,5 +22,6 @@ if (Test-Path $preview) {
   New-Item -ItemType Directory -Force "$preview\img" | Out-Null
   Copy-Item "$repo\img\*" "$preview\img" -Force
   if (Test-Path "$repo\models") { New-Item -ItemType Directory -Force "$preview\models" | Out-Null; Copy-Item "$repo\models\*" "$preview\models" -Force }
+  if (Test-Path "$repo\docs") { New-Item -ItemType Directory -Force "$preview\docs" | Out-Null; Copy-Item "$repo\docs\*" "$preview\docs" -Force }
   "synced preview copy in $preview"
 }
